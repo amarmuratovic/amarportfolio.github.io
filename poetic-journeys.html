@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetic Journeys | Amar Muratovic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { lime: { 400: '#a3e635', 500: '#84cc16' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    </script>
+</head>
+<body class="bg-neutral-900 text-neutral-100 antialiased selection:bg-lime-400 selection:text-black">
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-lime-400 text-black px-6 py-3 rounded-full font-mono text-sm opacity-0 translate-y-4 transition-all duration-300 z-[100] pointer-events-none shadow-lg">Email copied to clipboard!</div>
+
+    <header class="fixed top-0 left-0 right-0 p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference text-white">
+        <a href="index.html" class="uppercase font-medium tracking-tight hover:text-lime-400 transition-colors">← Back to Index</a>
+        <div class="uppercase font-medium tracking-tight">Poetic Journeys</div>
+    </header>
+
+    <section class="pt-32 pb-16 px-6 md:px-12 max-w-7xl mx-auto">
+        <h1 class="text-6xl md:text-9xl font-bold uppercase tracking-tighter mb-12 leading-none">Poetic<br><span class="text-lime-400">Journeys</span></h1>
+        
+        <div class="w-full h-[60vh] bg-neutral-800 rounded-xl overflow-hidden mb-16 relative">
+            <img src="images/poeticjourneys/poem_mockup.png" class="w-full h-full object-cover" alt="Poetic Journeys Hero">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-20 border-b border-neutral-800 pb-16">
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Client</span>
+                <p>UConn Creative Writing<br>& Transportation Dept</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Role</span>
+                <p>Designer</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Scope</span>
+                <p>Typography, Animation,<br>Public Installation</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Year</span>
+                <p>2025</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Credits</span>
+                <p>Kayla Negron</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-8 md:col-start-3">
+                <h3 class="text-2xl md:text-3xl font-medium mb-8 leading-snug">
+                    Bringing poetic respite to the daily commute through expressive typography and animation.
+                </h3>
+                <div class="space-y-8 text-neutral-400 text-lg leading-relaxed">
+                    <p>Poetic Journeys is a collaboration between the Creative Writing Program and the Design Center at UConn. Inspired by New York MTA’s Poetry in Motion, it features poems by students and faculty on placards in buses and around campus.</p>
+                    <p>I worked specifically on a poem titled "Before I Kill Myself." The text was high-anxiety, chaotic, and cluttered. My design solution matched this tone through aggressive spacing, font choices, and repetition.</p>
+                    <p>The project also required an animation component. I chose to have words pop up as individual, intrusive thoughts filling the screen. The interaction culminates in the phrase "I WILL CLEAN MY ROOM" appearing word-by-word with a subtle shake effect—conveying the tension of the poem without causing a negative reaction in the viewer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Process</h3>
+        <div class="relative group">
+            <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar pb-4" id="carousel-poetic">
+                
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] aspect-[16/9] bg-neutral-800 rounded-lg overflow-hidden border border-neutral-700 relative flex items-center justify-center transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/poeticjourneys/process (1).jpg" alt="Process Slide 1" class="w-full h-full object-contain">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] aspect-[16/9] bg-neutral-800 rounded-lg overflow-hidden border border-neutral-700 relative flex items-center justify-center transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/poeticjourneys/process (2).jpg" alt="Process Slide 2" class="w-full h-full object-contain">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] aspect-[16/9] bg-neutral-800 rounded-lg overflow-hidden border border-neutral-700 relative flex items-center justify-center transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/poeticjourneys/process (3).jpg" alt="Process Slide 3" class="w-full h-full object-contain">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] aspect-[16/9] bg-neutral-800 rounded-lg overflow-hidden border border-neutral-700 relative flex items-center justify-center transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/poeticjourneys/process (4).jpg" alt="Process Slide 4" class="w-full h-full object-contain">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] aspect-[16/9] bg-neutral-800 rounded-lg overflow-hidden border border-neutral-700 relative flex items-center justify-center transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/poeticjourneys/process (5).jpg" alt="Process Slide 5" class="w-full h-full object-contain">
+                </div>
+
+            </div>
+            <button onclick="document.getElementById('carousel-poetic').scrollBy({left: -500, behavior: 'smooth'})" class="absolute left-4 top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
+            <button onclick="document.getElementById('carousel-poetic').scrollBy({left: 500, behavior: 'smooth'})" class="absolute right-4 top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-32">
+        <div class="w-full bg-neutral-800 rounded-lg overflow-hidden border border-neutral-700">
+            <img src="images/poeticjourneys/poem_final.jpg" class="w-full h-auto object-cover" alt="Final Poem Design">
+        </div>
+
+        <div class="mt-24 text-center">
+            <a href="https://editor.p5js.org/amaruconn/full/165T-eitQ" target="_blank" rel="noopener noreferrer" class="inline-block text-4xl md:text-6xl font-bold text-lime-400 underline decoration-lime-400 hover:text-white hover:decoration-white transition-colors duration-300">
+                View Live Animation
+            </a>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center gap-8">
+        <a href="mailto:amarmuratovic2021+business@gmail.com" onclick="copyEmail(event)" class="inline-block text-sm font-mono uppercase border border-lime-400 text-lime-400 px-8 py-4 rounded-full hover:bg-lime-400 hover:text-black transition-colors">Get In Contact</a>
+        <a href="index.html" class="inline-block text-xl md:text-2xl font-bold hover:text-lime-400 transition-colors text-right">Back to Home →</a>
+    </footer>
+
+    <script>
+        function copyEmail(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText('amarmuratovic2021+business@gmail.com').then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2000);
+                setTimeout(() => window.location.href = 'mailto:amarmuratovic2021+business@gmail.com', 800);
+            });
+        }
+    </script>
+</body>
+</html>

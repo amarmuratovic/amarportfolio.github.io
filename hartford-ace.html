@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hartford ACE | Amar Muratovic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { lime: { 400: '#a3e635', 500: '#84cc16' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    </script>
+</head>
+<body class="bg-neutral-900 text-neutral-100 antialiased selection:bg-lime-400 selection:text-black">
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-lime-400 text-black px-6 py-3 rounded-full font-mono text-sm opacity-0 translate-y-4 transition-all duration-300 z-[100] pointer-events-none shadow-lg">Email copied to clipboard!</div>
+
+    <header class="fixed top-0 left-0 right-0 p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference text-white">
+        <a href="index.html" class="uppercase font-medium tracking-tight hover:text-lime-400 transition-colors">← Back to Index</a>
+        <div class="uppercase font-medium tracking-tight">Hartford ACE</div>
+    </header>
+
+    <section class="pt-32 pb-16 px-6 md:px-12 max-w-7xl mx-auto">
+        <h1 class="text-6xl md:text-9xl font-bold uppercase tracking-tighter mb-12 leading-none">Hartford<br><span class="text-lime-400">ACE</span></h1>
+        
+        <div class="w-full h-[60vh] bg-neutral-800 rounded-xl overflow-hidden mb-16 relative">
+            <img src="images/ace/ace_mockup_hero.png" class="w-full h-full object-cover object-[50%_45%]" alt="Hartford ACE Brand Mockup">
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-20 border-b border-neutral-800 pb-16">
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Client</span>
+                <p>City of Hartford<br>Arts, Culture & Ent.</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Role</span>
+                <p>Designer</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Scope</span>
+                <p>Brand Identity, Logo Design,<br>Brand Guidelines</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Year</span>
+                <p>2024</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Credits</span>
+                <p>Xavier Aviles<br>Taneisha Duggan</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-8 md:col-start-3">
+                <h3 class="text-2xl md:text-3xl font-medium mb-8 leading-snug">
+                    Creating a modern, authoritative, and forward-thinking identity for Hartford's diverse creative community.
+                </h3>
+                <div class="space-y-8 text-neutral-400 text-lg leading-relaxed">
+                    <p>The City of Hartford's Arts, Culture, and Entertainment department needed a brand identity that balanced the authority of a local government body with the inviting nature required to engage artists and the community. The goal was to seamlessly complement a wide variety of art and design styles without overpowering them.</p>
+                    <p>Working in collaboration with Xavier Aviles (WifiCreative), my role was to develop a comprehensive branding kit. This included the primary and secondary logo files (AI, EPS, SVG, PNG), a distinct color palette defining the mood of the department, and strict typography details to ensure consistency across all municipal communications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Presentation</h3>
+        <div class="relative group">
+            <div class="flex items-center overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar pb-4" id="carousel-presentation">
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (1).jpg" alt="Presentation Slide 1" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (2).jpg" alt="Presentation Slide 2" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (3).jpg" alt="Presentation Slide 3" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (4).jpg" alt="Presentation Slide 4" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (5).jpg" alt="Presentation Slide 5" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (6).jpg" alt="Presentation Slide 6" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (7).jpg" alt="Presentation Slide 7" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (8).jpg" alt="Presentation Slide 8" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (9).jpg" alt="Presentation Slide 9" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (10).jpg" alt="Presentation Slide 10" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (11).jpg" alt="Presentation Slide 11" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (12).jpg" alt="Presentation Slide 12" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/presentation (13).jpg" alt="Presentation Slide 13" class="w-full h-auto block">
+                </div>
+            </div>
+            <button onclick="document.getElementById('carousel-presentation').scrollBy({left: -500, behavior: 'smooth'})" class="absolute left-4 top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
+            <button onclick="document.getElementById('carousel-presentation').scrollBy({left: 500, behavior: 'smooth'})" class="absolute right-4 top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Process</h3>
+        <div class="relative group">
+            <div class="flex items-center overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar pb-4" id="carousel-ace">
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (1).jpg" alt="Process Step 1" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (2).jpg" alt="Process Step 2" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (3).jpg" alt="Process Step 3" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (4).jpg" alt="Process Step 4" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (5).jpg" alt="Process Step 5" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (6).jpg" alt="Process Step 6" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[85%] md:w-[70%] lg:w-[60%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/ace/process (7).jpg" alt="Process Step 7" class="w-full h-auto block">
+                </div>
+            </div>
+            <button onclick="document.getElementById('carousel-ace').scrollBy({left: -500, behavior: 'smooth'})" class="absolute left-4 top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
+            <button onclick="document.getElementById('carousel-ace').scrollBy({left: 500, behavior: 'smooth'})" class="absolute right-4 top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-32">
+        <div class="w-full bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+            <img src="images/ace/ace_test.png" class="w-full h-auto block" alt="Brand Test Application">
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center gap-8">
+        <a href="mailto:amarmuratovic2021+business@gmail.com" onclick="copyEmail(event)" class="inline-block text-sm font-mono uppercase border border-lime-400 text-lime-400 px-8 py-4 rounded-full hover:bg-lime-400 hover:text-black transition-colors">Get In Contact</a>
+        <a href="outside-the-spotlight.html" class="inline-block text-xl md:text-2xl font-bold hover:text-lime-400 transition-colors text-right">Next Project: Outside The Spotlight →</a>
+    </footer>
+
+    <script>
+        function copyEmail(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText('amarmuratovic2021+business@gmail.com').then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2000);
+                setTimeout(() => window.location.href = 'mailto:amarmuratovic2021+business@gmail.com', 800);
+            });
+        }
+    </script>
+</body>
+</html>
