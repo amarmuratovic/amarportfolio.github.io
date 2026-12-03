@@ -52,6 +52,31 @@
         Email copied to clipboard!
     </div>
 
+    <!-- ===== WRAPPED POP-UP (delete this whole block to remove it) ===== -->
+    <style>
+        .wrapped-pop { position: fixed; right: 1rem; bottom: 4.75rem; z-index: 60; animation: pop-in .6s 1.2s cubic-bezier(.2,1.5,.4,1) both; }
+        @media (min-width: 768px) { .wrapped-pop { right: 2rem; bottom: 5rem; } }
+        .wrapped-pop > a { display: flex; align-items: center; gap: .6rem; background: #a3e635; color: #000; border-radius: 999px; padding: .8rem 1.25rem; font-size: .875rem; font-weight: 500; text-transform: uppercase; letter-spacing: -.025em; box-shadow: 0 0 30px rgba(163,230,53,.35); transition: transform .3s, background-color .3s; }
+        .wrapped-pop > a:hover, .wrapped-pop > a:focus-visible { transform: scale(1.05); background: #fff; }
+        .wrapped-pop .eq { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+        .wrapped-pop .eq i { width: 3px; height: 100%; background: #000; transform-origin: bottom; animation: pop-eq .8s ease-in-out infinite alternate; }
+        .wrapped-pop .eq i:nth-child(2) { animation-delay: -.5s; }
+        .wrapped-pop .eq i:nth-child(3) { animation-delay: -.25s; }
+        .wrapped-pop button { position: absolute; top: -.6rem; right: -.35rem; width: 1.5rem; height: 1.5rem; border-radius: 999px; background: #262626; border: 1px solid #404040; color: #fff; font-size: .9rem; line-height: 1; cursor: pointer; }
+        .wrapped-pop button:hover { border-color: #a3e635; color: #a3e635; }
+        @keyframes pop-in { from { opacity: 0; transform: translateY(1.5rem) scale(.7); } }
+        @keyframes pop-eq { from { transform: scaleY(.25); } }
+        @media (prefers-reduced-motion: reduce) { .wrapped-pop, .wrapped-pop .eq i { animation: none; } }
+    </style>
+    <div class="wrapped-pop" id="wrapped-pop">
+        <a href="wrapped.html">
+            <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            Check out my Wrapped!
+        </a>
+        <button type="button" aria-label="Close" onclick="document.getElementById('wrapped-pop').remove()">&times;</button>
+    </div>
+    <!-- ===== END WRAPPED POP-UP ===== -->
+
     <header class="fixed inset-0 z-50 pointer-events-none p-6 md:p-8 text-sm md:text-base font-medium uppercase tracking-tight">
         
         <div class="absolute top-6 left-6 md:top-8 md:left-8 pointer-events-auto">
@@ -134,7 +159,7 @@
     <section class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
         <div class="flex justify-between items-end border-b border-neutral-800 pb-4 mb-12">
             <h3 class="text-[10vw] md:text-[8rem] leading-none font-bold uppercase tracking-tighter">Selected<br>Work</h3>
-            <span class="text-xl font-mono mb-4 text-lime-400">(2023 — 2025)</span>
+            <span class="text-xl font-mono mb-4 text-lime-400">(2023 — 2027)</span>
         </div>
 
         <div class="flex flex-col gap-6">
@@ -150,6 +175,21 @@
                     </div>
                     <div class="w-full md:w-7/12 order-1 md:order-2 rounded-xl overflow-hidden flex items-center justify-center">
                         <img src="images/ace/ace_mockup_hero.png" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105" alt="Hartford ACE Project">
+                    </div>
+                </div>
+            </a>
+
+            <a href="wrapped-case-study.html" class="group relative block w-full">
+                <div class="bg-neutral-800 rounded-2xl p-6 md:p-10 transition-all duration-500 hover:bg-neutral-100 hover:text-neutral-900 flex flex-col md:flex-row gap-8 items-center border border-transparent hover:border-lime-400">
+                    <div class="w-full md:w-5/12 order-2 md:order-1">
+                        <h4 class="text-3xl md:text-5xl font-bold mb-2">AMAR'S 2026 WRAPPED</h4>
+                        <p class="text-neutral-500 group-hover:text-lime-600 font-mono">Motion & Interactive Web</p>
+                        <div class="mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">
+                            <span class="border border-neutral-900 px-4 py-2 rounded-full text-sm uppercase">View Case Study</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-7/12 order-1 md:order-2 rounded-xl overflow-hidden flex items-center justify-center">
+                        <img src="images/wrapped/wrapped-thumb.png" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105" alt="Amar's 2026 Wrapped Project">
                     </div>
                 </div>
             </a>
