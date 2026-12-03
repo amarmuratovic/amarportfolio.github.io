@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amar's 2026 Wrapped | Amar Muratovic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#171717;--card:#262626;--line:#404040;--mut:#737373;--soft:#a3a3a3;--ink:#f5f5f5;--lime:#a3e635;--lime5:#84cc16;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0d0d0d;color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--lime);color:#000}
+body{display:grid;place-items:center}
+body::before{content:"";position:fixed;inset:20% 20%;background:rgba(132,204,22,.12);filter:blur(120px);border-radius:50%}
+.stage{--w:min(100vw,56.25vh);position:relative;width:var(--w);height:calc(var(--w)*16/9);background:var(--bg);overflow:hidden;container-type:size;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@supports(height:100dvh){.stage{--w:min(100vw,56.25dvh)}}
+@media(min-aspect-ratio:3/5){.stage{border-radius:18px;border:1px solid var(--card)}}
+#scene,.layer{position:absolute;inset:0}
+.layer{overflow:hidden;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:17cqw 7cqw 20cqw}
+
+/* chrome */
+.bars{position:absolute;top:3cqw;left:4cqw;right:4cqw;display:flex;gap:1.2cqw;z-index:30}
+.bars button{flex:1;height:5cqw;background:none;border:0;cursor:pointer;position:relative}
+.bars i{position:absolute;left:0;right:0;top:0;height:.9cqw;border-radius:9px;background:rgba(128,128,128,.4);overflow:hidden}
+.bars b{display:block;height:100%;background:var(--lime);width:0;transition:width .4s}
+.top{position:absolute;top:8cqw;left:5cqw;right:5cqw;display:flex;justify-content:space-between;z-index:30;font-size:2.8cqw;font-weight:500;text-transform:uppercase;letter-spacing:-.01em;mix-blend-mode:difference;color:#fff}
+.top a{color:inherit;text-decoration:none}
+.nav{pointer-events:none;position:absolute;bottom:9cqw;left:5cqw;right:5cqw;display:flex;justify-content:space-between;align-items:center;z-index:30}
+.nav .btn{pointer-events:auto}
+.btn{height:9cqw;min-width:9cqw;padding:0 3cqw;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:#fff;font:500 3cqw var(--mono);text-transform:uppercase;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:1.5cqw;text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--lime);color:#000;border-color:var(--lime);transform:scale(1.07)}
+.btn[disabled]{opacity:.25;pointer-events:none}
+.stage.light .top{mix-blend-mode:normal;color:#0a0a0a}
+.stage.light .bars i{background:rgba(0,0,0,.2)}
+.stage.light .bars b{background:#0a0a0a}
+.stage.receipts .top{justify-content:flex-end;top:9.95cqw}
+/* mute button */
+.sound{position:absolute;top:6.7cqw;right:3.5cqw;width:6cqw;height:6cqw;display:grid;place-items:center;background:none;border:0;border-radius:50%;color:#fff;mix-blend-mode:difference;opacity:.55;cursor:pointer;z-index:31;transition:opacity .25s}
+.sound:hover,.sound:focus-visible{opacity:1}
+.sound svg{width:4cqw;height:4cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sound .off,.sound.muted .on{display:none}
+.sound.muted .off{display:inline}
+.sound[hidden]{display:none}
+.stage.light .sound{mix-blend-mode:normal;color:#0a0a0a}
+.stage.receipts .sound{top:8.65cqw}
+.stage.receipts .top{right:11cqw}
+.ticker{position:absolute;bottom:0;left:0;right:0;height:7cqw;border-top:1px solid var(--card);background:var(--bg);display:flex;align-items:center;overflow:hidden;z-index:30}
+.run{display:flex;width:max-content;white-space:nowrap;animation:run 36s linear infinite;font:400 2.6cqw var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--lime)}
+.run span,.run b{padding:0 2.5cqw;font-weight:400}
+.run span{margin-right:-.1em} /* cancels the letter-spacing after the last letter */
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* type */
+.kicker{font:400 3cqw var(--mono);color:var(--lime);text-transform:uppercase;letter-spacing:.08em}
+.huge{font-size:17cqw;line-height:.86;font-weight:700;letter-spacing:-.04em;text-transform:uppercase}
+.huge em{font-style:normal;color:var(--lime);display:block}
+.sub{font-size:4.6cqw;line-height:1.35;font-weight:500;color:var(--soft)}
+.pill{align-self:flex-start;border:1px solid var(--lime);color:var(--lime);border-radius:99px;padding:1.6cqw 3.5cqw;font:400 2.8cqw var(--mono);text-transform:uppercase}
+.title{font-weight:700;letter-spacing:-.035em;line-height:.98;overflow-wrap:anywhere}
+.artist{font:400 4cqw var(--mono);color:var(--soft);margin-top:2cqw}
+.glow{position:absolute;width:90cqw;height:90cqw;left:5cqw;top:30cqw;border-radius:50%;background:rgba(132,204,22,.2);filter:blur(18cqw);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.25);opacity:.6}}
+.rel{position:relative;z-index:2}
+
+/* entrances */
+.a{animation:rise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(9cqw);filter:blur(8px)}}
+.slam{animation:slam .65s cubic-bezier(.2,1.4,.3,1) both;animation-delay:var(--d,0s)}
+@keyframes slam{from{opacity:0;transform:scale(2.6) rotate(-9deg)}}
+.flip{animation:flip 1s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(-110deg) scale(.6)}}
+.left{animation:left .7s cubic-bezier(.2,.9,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes left{from{opacity:0;transform:translateX(-100cqw) skewX(18deg)}}
+
+/* cover art */
+.cover{position:relative;aspect-ratio:1;border-radius:3cqw;overflow:hidden;background:linear-gradient(var(--g,135deg),var(--lime),var(--lime5) 35%,#262626 75%,#0a0a0a);border:1px solid var(--line);flex-shrink:0;container-type:inline-size}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* rank */
+.num{position:absolute;font-weight:700;line-height:.75;letter-spacing:-.08em;color:var(--fill);-webkit-text-stroke:1cqw var(--lime);pointer-events:none;--fill:var(--bg)}
+.num::after{content:attr(data-n);position:absolute;inset:0;-webkit-text-stroke:0}
+
+/* albums */
+.deck{position:relative;width:68cqw;margin:5cqw 0 7cqw}
+.deck .cover{width:68cqw;z-index:2;box-shadow:0 5cqw 12cqw #000a}
+.vinyl{position:absolute;top:3cqw;left:3cqw;width:62cqw;height:62cqw;border-radius:50%;animation:slide 1.1s .45s cubic-bezier(.2,.9,.2,1) both,spin 5s linear infinite}
+@keyframes slide{from{translate:0 0}to{translate:26cqw 0}}
+.vinyl{translate:26cqw 0}
+@keyframes spin{to{rotate:360deg}}
+
+/* top songs */
+.eq{position:absolute;left:0;right:0;bottom:7cqw;height:55cqw;display:flex;align-items:flex-end;gap:1cqw;opacity:.22}
+.eq i{flex:1;height:100%;background:var(--lime);transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.08)}}
+
+/* feel this */
+.feel{background:var(--lime);color:#0a0a0a}
+.feel .kicker,.feel .artist{color:#1a2e05}
+.feel .huge em{color:#fff}
+.feel .sub{color:#1a2e05}
+.feel .num{-webkit-text-stroke-color:#0a0a0a;--fill:var(--lime)}
+.feel .pill{border-color:#0a0a0a;color:#0a0a0a}
+.ring{position:absolute;left:50%;top:44%;width:60cqw;height:60cqw;margin:-30cqw;border-radius:50%;border:.8cqw solid #0a0a0a;opacity:0;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(.5);opacity:.5}100%{transform:scale(2.4);opacity:0}}
+.beat{animation:beat 1.2s 1s ease-in-out infinite}
+@keyframes beat{10%{scale:1.05}20%{scale:1}30%{scale:1.04}45%{scale:1}}
+
+/* unc */
+.unc{background:radial-gradient(circle at 50% 30%,#33302a,var(--bg) 75%)}
+.tape{background:var(--lime);color:#111;border-radius:4cqw;padding:4cqw;transform:rotate(-2.5deg);box-shadow:0 4cqw 10cqw #000a;margin:5cqw 0 6cqw}
+.tape .label{display:flex;gap:4cqw;align-items:center}
+.tape .cover{width:38cqw}
+.stamp{flex:1;min-width:0;align-self:stretch;width:0;height:38cqw;font-family:Inter,sans-serif;font-weight:700;fill:#0a0a0a}
+.window{margin-top:4cqw;background:#171717;border-radius:99px;padding:2.5cqw 6cqw;display:flex;justify-content:space-between;align-items:center}
+.reel{width:11cqw;height:11cqw;border-radius:50%;border:1.6cqw dashed var(--ink);animation:spin 3s linear infinite}
+.window span{flex:1;height:1cqw;background:#fff;margin:0 2cqw}
+.meter{height:2cqw;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:2cqw}
+.meter b{display:block;height:100%;background:var(--lime);animation:fill 1.6s .4s cubic-bezier(.3,.8,.2,1) both}
+@keyframes fill{from{width:0}}
+
+/* gem + classico */
+.rays{position:absolute;left:50%;top:42%;width:260cqw;height:260cqw;margin:-130cqw;background:repeating-conic-gradient(rgba(163,230,53,.14) 0 7deg,transparent 7deg 18deg);animation:spin 40s linear infinite;-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%)}
+.gem{width:46cqw;align-self:center;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 7cqw rgba(163,230,53,.6))}
+@keyframes float{50%{translate:0 -4cqw;rotate:3deg}}
+.center{text-align:center;align-items:center}
+.center .pill{align-self:center}
+.player{position:relative;width:100%;height:62cqw;margin:5cqw 0 3cqw;border-radius:3cqw;overflow:hidden;background:var(--card);border:1px solid var(--lime);display:grid;place-items:center;font:400 3cqw var(--mono);color:var(--soft)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.venue{position:relative;width:100%;height:64cqw;border-radius:3cqw;overflow:hidden;border:1px solid var(--lime);background:linear-gradient(#0a0a0a,#1f2d0c 70%,#365314)}
+.venue img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.venue img~i,.venue img~.stones{display:none}
+.moon{position:absolute;right:10cqw;top:7cqw;width:12cqw;height:12cqw;border-radius:50%;background:var(--ink);box-shadow:0 0 8cqw var(--ink)}
+.beam{position:absolute;bottom:0;left:48%;width:7cqw;height:90cqw;transform-origin:bottom;background:linear-gradient(transparent,rgba(163,230,53,.65));animation:sweep 2.6s ease-in-out infinite alternate}
+.beam.b2{animation-delay:-.9s}.beam.b3{animation-delay:-1.8s}
+@keyframes sweep{from{rotate:-42deg}to{rotate:42deg}}
+.stones{position:absolute;bottom:0;left:3cqw;right:3cqw;display:flex;align-items:flex-end;justify-content:space-between}
+.stones i{width:8cqw;border-radius:9cqw 9cqw 0 0;background:#050505}
+.credit{position:absolute;right:0;bottom:0;max-width:100%;background:#000b;color:#fff;font:400 2cqw var(--mono);padding:.6cqw 1.5cqw}
+.credit:empty{display:none}
+.fish{width:100%;animation:float 2.4s ease-in-out infinite}
+.sonar{position:relative;width:82cqw;height:60cqw;margin:5cqw 0;display:grid;place-items:center;overflow:hidden;border:1px solid var(--lime);border-radius:4cqw}
+.sonar .shadow{width:62cqw}
+.sonar .shadow *{fill:#404040;stroke:none}
+.sonar i{position:absolute;top:0;bottom:0;width:2cqw;background:var(--lime);box-shadow:0 0 6cqw var(--lime);z-index:2;animation:scan 1.4s ease-in-out infinite alternate}
+@keyframes scan{from{left:0}to{left:96%}}
+
+/* recap */
+.rows{margin-top:4cqw;display:flex;flex-direction:column;gap:2cqw}
+.row{display:flex;align-items:center;gap:3cqw;background:var(--card);border:1px solid transparent;border-radius:3.5cqw;padding:2.4cqw;transition:.35s;color:var(--ink)}
+.row:hover{background:var(--ink);color:#171717;border-color:var(--lime);transform:scale(1.02)}
+.row .n{font:600 4cqw var(--mono);color:var(--lime);width:5cqw;text-align:center}
+.row:hover .n{color:#4d7c0f}
+.row .cover{width:15cqw;border-radius:2cqw}
+.row div.t{min-width:0;font-weight:600;font-size:4cqw;line-height:1.15;overflow-wrap:anywhere}
+.row small{display:block;font:400 2.8cqw var(--mono);color:var(--mut);margin-top:1cqw}
+
+/* end card */
+.end{justify-content:flex-start;padding:9.95cqw 5cqw 24.05cqw}
+.end h2{font-weight:700;letter-spacing:-.04em;text-transform:uppercase;line-height:.88;margin:1cqw 0 3cqw}
+.end h2 span{display:block;white-space:nowrap;font-size:13.2cqw}
+.end h2 .big{font-size:18.3cqw}
+.end h2 em{font-style:normal;color:var(--lime)}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr 12.5cqw 12.5cqw;gap:1.8cqw}
+.box{background:var(--card);border-radius:3cqw;padding:2.2cqw 2.4cqw;min-width:0;min-height:0;display:flex;flex-direction:column}
+.box h3{font:400 2.6cqw var(--mono);color:var(--lime);text-transform:uppercase}
+.box ol{list-style:none;flex:1;display:grid;grid-template-rows:repeat(5,1fr);align-items:center;margin-top:.6cqw}
+.box li{display:flex;align-items:baseline;gap:1.4cqw;font-size:2.8cqw;line-height:1.1;white-space:nowrap}
+.box li strong{display:block;font-weight:600}
+.box li.long strong{font-size:2.25cqw;line-height:3.08cqw}
+.box li i{font:400 2.5cqw var(--mono);color:var(--mut)}
+.box li small{display:block;font-size:2.3cqw;color:var(--soft)}
+.box.hi{background:var(--lime);color:#0a0a0a;justify-content:center;padding:1cqw 2.4cqw}
+.box.hi h3{color:#1a2e05;font-size:2.3cqw}
+.box.hi p{font-weight:700;font-size:3.4cqw;line-height:1.1;letter-spacing:-.02em;margin:.7cqw 0 .4cqw}
+.box.hi small{display:block;font:400 2.1cqw var(--mono)}
+.actions{position:absolute;bottom:9cqw;left:17cqw;right:17cqw;height:9cqw;display:flex;gap:3cqw;justify-content:center;align-items:center}
+
+/* transition curtain */
+.curtain{position:absolute;inset:0;z-index:20;pointer-events:none;display:flex;flex-direction:column}
+.curtain i{flex:1;background:var(--lime);display:flex;align-items:center;white-space:nowrap;overflow:hidden;color:#0a0a0a;font:700 15cqw/1 'Inter',sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:-.04em;margin-bottom:-1px}
+.curtain i:nth-child(even){background:var(--ink)}
+
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}.ring{display:none}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Amar's 2026 Wrapped">
+  <div id="scene" aria-live="polite"></div>
+  <div class="bars" id="bars"></div>
+  <div class="top"><a href="index.html" id="home">← Back to Index</a></div>
+  <button class="sound" id="sound" aria-label="Mute music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+  </button>
+  <div class="nav">
+    <button class="btn" id="prev" aria-label="Previous">←</button>
+    <button class="btn" id="next" aria-label="Next">→</button>
+  </div>
+  <div class="ticker"><div class="run" id="run"></div></div>
+</main>
+
+<script>
+/* ============ EDIT YOUR CONTENT HERE (lists are #1 first; they reveal 5 → 1) ============ */
+const SECTIONS = [
+ {id:'albums', type:'album', name:'Albums', a:'Top', b:'Albums', sub:'albums i kept spamming this year', items:[
+  ['underscores','wallsocket'],['underscores','U'],['brakence','marroW'],['slayr','Half Blood (BloodLuxe)'],['J.Cole','The Fall-Off']]},
+ {id:'songs', type:'song', name:'Top Songs', a:'Top', b:'Songs', sub:'my personal faves of the year', items:[
+  ['underscores','Hollywood Forever'],['underscores','Lovefield'],['brakence','wishing well'],['brakence','crystallized'],['underscores','duhhhhhhhhhhhhhhhhh']]},
+ {id:'feel', type:'song', name:'Feel This', a:'"Feel', b:'This"', sub:'if you listen to anything from this entire presentation, it should be one of these songs', items:[
+  ['underscores','duhhhhhhhhhhhhhhhhh'],['brakence','death rolL'],['underscores','Lovefield'],['underscores',"Stupid (Can't run from the urge)"],['DPR IAN','The Show']]},
+ {id:'unc', type:'song', name:'Unc List', a:"Amar's", b:'Unc List', sub:'music i will be larping for when/if i become an uncle soon', items:[
+  ['Eminem','Cold Wind Blows'],['J.Cole','Apparently'],['Drake','6PM In New York'],['Kanye West','Through The Wire'],['Lil Wayne','Uproar']]}
+];
+const GEM = 'JULY ON';
+const CLASSIC = {artist:'qmqr', title:'QUIT SLAYIN WIT EM', url:'https://soundcloud.com/qmqr/quit-slayin-wit-em'};
+
+const SHOW = {artist:'underscores', title:'Underscores and Friends b2b DJ Set', place:'Live in Los Angeles @ Hollywood Forever Cemetery', url:'https://youtu.be/DZFLZGbYc2c'};
+const FISH = {name:'Milkfish', why:"underscores holds 8 of my 20 list spots. Milkfish is underscores' DJ alias, so the results are in."};
+
+/*
+ ████████████████████████████████████████████████████████████████████████
+
+     📷  PUT YOUR IMAGES HERE
+
+     All images live in:   images/wrapped/   (next to this page)
+
+     To swap one: change the FILE NAME on that line, or save your new
+     image over the old one. .jpg, .png and .webp all work.
+     File names are case-sensitive on most web hosts.
+
+     IF AN IMAGE IS MISSING OR THE NAME IS WRONG, the page falls back to:
+        1st  Apple's music search
+        2nd  the plain gradient background
+
+ ████████████████████████████████████████████████████████████████████████
+*/
+const FOLDER = 'images/wrapped/';
+
+const COVERS = {
+
+  /* ==================  ALBUMS  ================== */
+  // underscores - wallsocket
+  'underscores-wallsocket':        FOLDER + 'underscoreswallsocket.webp',
+  // underscores - U
+  'underscores-u':                 FOLDER + 'underscoresu.webp',
+  // brakence - marroW
+  'brakence-marrow':               FOLDER + 'brakencemarrow.webp',
+  // slayr - Half Blood (BloodLuxe)      ⚠️ ADD THIS FILE
+  'slayr-half-blood-bloodluxe':    FOLDER + 'slayrhalfblood.webp',
+  // J.Cole - The Fall-Off               ⚠️ ADD THIS FILE
+  'j-cole-the-fall-off':           FOLDER + 'jcolefalloff.webp',
+
+  /* ==================  TOP SONGS  ================== */
+  // underscores - Hollywood Forever
+  'underscores-hollywood-forever': FOLDER + 'underscoresu.webp',
+  // underscores - Lovefield             (uses the U cover; also in Feel This)
+  'underscores-lovefield':         FOLDER + 'underscoresu.webp',
+  // brakence - wishing well             (uses the marroW cover)
+  'brakence-wishing-well':         FOLDER + 'brakencemarrow.webp',
+  // brakence - crystallized             (uses the marroW cover)
+  'brakence-crystallized':         FOLDER + 'brakencemarrow.webp',
+  // underscores - duhhhhhhhhhhhhhhhhh   (uses the wallsocket cover; also in Feel This)
+  'underscores-duhhhhhhhhhhhhhhhhh': FOLDER + 'underscoreswallsocket.webp',
+
+  /* ==================  FEEL THIS  ================== */
+  // brakence - death rolL               (uses the marroW cover)
+  'brakence-death-roll':           FOLDER + 'brakencemarrow.webp',
+  // underscores - Stupid (Can't run from the urge)
+  'underscores-stupid-cant-run-from-the-urge': FOLDER + 'underscoreswallsocketdeluxe.webp',
+  // DPR IAN - The Show
+  'dpr-ian-the-show':              FOLDER + 'dpriantheshow.webp',
+
+  /* ==================  UNC LIST  ================== */
+  // Eminem - Cold Wind Blows
+  'eminem-cold-wind-blows':        FOLDER + 'eminemrecovery.webp',
+  // J.Cole - Apparently
+  'j-cole-apparently':             FOLDER + 'jcoleforest.webp',
+  // Drake - 6PM In New York
+  'drake-6pm-in-new-york':         FOLDER + 'draketoolate.webp',
+  // Kanye West - Through The Wire
+  'kanye-west-through-the-wire':   FOLDER + 'kanyewestcollegedropout.webp',
+  // Lil Wayne - Uproar
+  'lil-wayne-uproar':              FOLDER + 'lilwaynethacarterv.webp',
+};
+
+/* ==================  PERFORMANCE OF THE YEAR  ==================
+   A wide (landscape) photo works best.   ⚠️ OPTIONAL: ADD THIS FILE
+   Without it: a Wikimedia photo of the venue, then the drawn night scene. */
+const PERFORMANCE_PHOTO = FOLDER + 'underscoresforever.jpg';
+
+/*
+ ████████████████████████████████████████████████████████████████████████
+
+     🎵  PUT YOUR BACKGROUND MUSIC HERE
+
+     1. Make a folder called  audio  next to this page
+     2. Put your mp3 in it and name it  background.mp3
+        (or change the file name below)
+
+ ████████████████████████████████████████████████████████████████████████
+*/
+const MUSIC_FILE   = 'audio/background.mp3';
+const MUSIC_VOLUME = 0.1;   // 0 = silent, 1 = full volume (iPhones ignore this)
+/* ======================================================================================= */
+
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug = (a,t) => (a+' '+t).toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const norm = s => s.toLowerCase().replace(/ - (single|ep)$/,'').replace(/[^a-z0-9]/g,'');
+const size = (t,max) => Math.min(max, t.length>24 ? 8 : t.length>16 ? 9.5 : t.length>11 ? 11.5 : max) + 'cqw';
+
+/* ---------- cover art ---------- */
+const found = {};
+const key = (type,a,t) => type+':'+slug(a,t);
+function cover(type,a,t){
+  const k = key(type,a,t), g = [...k].reduce((n,c)=>n+c.charCodeAt(0),0) % 360;
+  return `<div class="cover" style="--g:${g}deg" data-k="${k}">${found[k]?`<img src="${esc(found[k])}" alt="${esc(t)} cover">`:''}</div>`;
+}
+function setArt(k,url){
+  found[k] = url;
+  document.querySelectorAll(`.cover[data-k="${k}"]`).forEach(el => {
+    if(!el.querySelector('img')){ const i = new Image(); i.src = url; i.alt = 'cover art'; el.append(i); }
+  });
+}
+const tryImage = url => new Promise(ok => { const i = new Image(); i.onload = () => ok(url); i.onerror = () => ok(null); i.src = url; });
+let jsonpId = 0;
+function jsonp(url){
+  return new Promise(ok => {
+    const name = '__art' + (++jsonpId), s = document.createElement('script');
+    const done = d => { clearTimeout(timer); s.remove(); window[name] = () => {}; ok(d); };
+    const timer = setTimeout(done, 6000, null);
+    window[name] = done; s.onerror = () => done(null);
+    s.src = url + '&callback=' + name; document.head.append(s);
+  });
+}
+async function lookup(type,a,t){
+  const entity = type==='album' ? 'album' : 'song';
+  const d = await jsonp(`https://itunes.apple.com/search?media=music&entity=${entity}&limit=25&term=${encodeURIComponent(a+' '+t)}`);
+  if(!d || !d.results) return null;
+  const field = type==='album' ? 'collectionName' : 'trackName';
+  const mine = d.results.filter(r => norm(r.artistName||'').includes(norm(a)));
+  const hit = mine.find(r => norm(r[field]||'') === norm(t)) ||
+              (norm(t).length > 4 ? mine.find(r => norm(r[field]||'').startsWith(norm(t))) : null);
+  return hit ? hit.artworkUrl100.replace('100x100', '600x600') : null;
+}
+async function loadCovers(){
+  const seen = new Set();
+  let lookups = 0;
+  for(const s of SECTIONS) for(const [a,t] of s.items){
+    const k = key(s.type,a,t), name = slug(a,t);
+    if(seen.has(k)) continue; seen.add(k);
+    (async () => {
+      let url = await tryImage(COVERS[name] || `images/wrapped/${name}.jpg`);
+      let cached = null; try{ cached = localStorage.getItem('art:'+k); }catch(e){}
+      url = url || cached;
+      if(!url){
+        await new Promise(r => setTimeout(r, 300 * lookups++)); /* spaced out to respect rate limits */
+        url = await lookup(s.type,a,t);
+        if(url) try{ localStorage.setItem('art:'+k, url); }catch(e){}
+      }
+      if(url) setArt(k,url);
+    })();
+  }
+}
+
+/* ---------- slides ---------- */
+const slides = [];
+const add = (section, html, o={}) => slides.push({section, html, cls:o.cls||'', label:o.label||'', enter:o.enter, quiet:o.quiet});
+
+add(0, () => `<div class="glow"></div>
+  <div class="rel">  <h1 class="huge" style="font-size:22cqw;margin:5cqw 0">
+    <span class="left" style="display:block;--d:.1s">Amar's</span>
+    <em class="slam" style="--d:.55s">2026</em>
+    <span class="left" style="display:block;font-size:17.5cqw;--d:.9s">Wrapped</span></h1>
+  <p class="pill a" style="display:inline-block;--d:1.4s">Tap to start →</p></div>`, {});
+
+const vinyl = `<svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="99.5" fill="#080808" stroke="#333"/>
+  <g fill="none" stroke="#242424" stroke-width=".8">${Array.from({length:14},(_,n)=>`<circle cx="100" cy="100" r="${42+n*4}"/>`).join('')}</g>
+  <circle cx="100" cy="100" r="34" fill="#a3e635"/><circle cx="100" cy="78" r="5" fill="#171717"/><circle cx="100" cy="100" r="4" fill="#171717"/></svg>`;
+const certified = `<svg class="stamp" viewBox="0 0 100 66" preserveAspectRatio="none" role="img" aria-label="Certified unc material">
+  <text x="0" y="12.4" font-size="17" textLength="100" lengthAdjust="spacingAndGlyphs">CERTIFIED</text>
+  <text x="0" y="49" font-size="46" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#fff">UNC</text>
+  <text x="0" y="66" font-size="19" textLength="100" lengthAdjust="spacingAndGlyphs">MATERIAL</text></svg>`;
+const LAYOUT = {
+  albums: (s,i,a,t) => `<div class="num a" data-n="${i+1}" style="font-size:80cqw;right:-3cqw;top:20cqw;opacity:.5">${i+1}</div>
+    <div class="rel"><p class="kicker a">Album No. ${i+1}</p>
+    <div class="deck">${vinyl}<div class="flip" style="--d:.1s;position:relative;z-index:2">${cover(s.type,a,t)}</div></div>
+    <h2 class="title a" style="font-size:${size(t,13)};--d:.55s">${esc(t)}</h2><p class="artist a" style="--d:.7s">${esc(a)}</p></div>`,
+  songs: (s,i,a,t) => `<div class="eq">${Array.from({length:18},(_,n)=>`<i style="animation-delay:-${(n*37%90)/100}s;animation-duration:${.5+(n*13%7)/10}s"></i>`).join('')}</div>
+    <div class="num slam" data-n="${i+1}" style="font-size:46cqw;right:5cqw;top:19cqw">${i+1}</div>
+    <div class="rel" style="margin-top:20cqw"><p class="kicker a">Top Song No. ${i+1}</p>
+    <div class="slam" style="width:74cqw;margin:5cqw 0 7cqw;--d:.15s"><div style="rotate:-4deg">${cover(s.type,a,t)}</div></div>
+    <h2 class="title left" style="font-size:${size(t,13)};--d:.5s">${esc(t)}</h2><p class="artist a" style="--d:.75s">${esc(a)}</p></div>`,
+  feel: (s,i,a,t) => `<i class="ring"></i><i class="ring" style="animation-delay:.8s"></i><i class="ring" style="animation-delay:1.6s"></i>
+    <div class="rel center" style="display:flex;flex-direction:column"><p class="kicker a">Feel this · No. ${i+1}</p>
+    <div class="flip" style="width:72cqw;margin:7cqw 0"><div class="beat">${cover(s.type,a,t)}</div></div>
+    <h2 class="title slam" style="font-size:${size(t,13)};--d:.45s;max-width:100%">${esc(t)}</h2><p class="artist a" style="--d:.7s">${esc(a)}</p></div>
+    <div class="num a" data-n="${i+1}" style="font-size:34cqw;left:3cqw;bottom:20cqw;opacity:.2">${i+1}</div>`,
+  unc: (s,i,a,t) => `<div class="rel"><p class="kicker a">Unc List · Track ${i+1}</p>
+    <div class="left"><div class="tape"><div class="label">${cover(s.type,a,t)}${certified}</div>
+    <div class="window"><i class="reel"></i><span></span><i class="reel"></i></div></div></div>
+    <h2 class="title a" style="font-size:${size(t,13)};--d:.45s">${esc(t)}</h2><p class="artist a" style="--d:.6s">${esc(a)}</p>
+    <div class="a" style="--d:.8s;margin-top:6cqw"><p class="kicker">Unc level ${(5-i)*20}%</p><div class="meter"><b style="width:${(5-i)*20}%"></b></div></div></div>`
+};
+
+SECTIONS.forEach((s,n) => {
+  const cls = s.id==='feel' ? 'feel' : s.id==='unc' ? 'unc' : '';
+  add(n+1, () => `<div class="${s.id==='feel'?'':'glow'}"></div><div class="rel">
+        <h2 class="huge" style="font-size:21cqw;margin:5cqw 0 7cqw"><span class="left" style="display:block">${esc(s.a)}</span><em class="left" style="--d:.2s">${esc(s.b)}</em></h2>
+    <p class="sub a" style="--d:.6s">${esc(s.sub)}</p></div>`, {cls, label:s.name, });
+  for(let i=4;i>=0;i--){ const [a,t] = s.items[i];
+    add(n+1, () => LAYOUT[s.id](s,i,a,t), {cls, }); }
+  add(n+1, () => `<div class="rel"><p class="kicker a">The full list</p>
+    <h2 class="huge a" style="font-size:12cqw;margin-top:2cqw;--d:.1s">${esc(s.a)} <em style="display:inline">${esc(s.b)}</em></h2>
+    <div class="rows">${s.items.map(([a,t],i)=>`<div class="left" style="--d:${.2+i*.11}s"><div class="row"><span class="n">${i+1}</span>${cover(s.type,a,t)}<div class="t">${esc(t)}<small>${esc(a)}</small></div></div></div>`).join('')}</div></div>`, {cls, });
+});
+
+const gemSvg = `<svg class="gem" viewBox="0 0 100 90" aria-hidden="true"><g stroke="#171717" stroke-width="1" stroke-linejoin="round">
+  <path fill="#d9f99d" d="M22 4h56L66 30H34z"/><path fill="#a3e635" d="M22 4 34 30H2zM78 4l20 26H66z"/><path fill="#bef264" d="M34 30h32L50 86z"/><path fill="#65a30d" d="M2 30h32l16 56zM98 30H66L50 86z"/></g></svg>`;
+
+add(5, () => `<div class="rays"></div><div class="rel center" style="display:flex;flex-direction:column">
+  <h2 class="huge slam" style="margin:4cqw 0 9cqw">Hidden<em>Gem</em></h2>
+  <div class="a" style="--d:.5s">${gemSvg}</div>
+  <p class="sub a" style="--d:.9s;margin-top:9cqw">betting that this guy's gonna blow up.<br>tap to reveal who.</p></div>`, {label:'Hidden Gem', });
+add(5, () => `<div class="rays"></div><div class="rel center" style="display:flex;flex-direction:column">
+  <p class="kicker a">My "1nonly" for the next year</p>
+  <div class="a" style="width:30cqw;margin:6cqw 0;--d:.1s">${gemSvg.replace('class="gem"','class="gem" style="width:30cqw"')}</div>
+  <h2 class="huge slam" style="font-size:28cqw;--d:.35s">${GEM.split(' ').map((w,i)=>i?`<em>${esc(w)}</em>`:esc(w)).join(' ')}</h2>
+  <p class="pill slam" style="--d:1.1s;margin-top:9cqw;rotate:-6deg">Calling it now</p></div>`, {});
+
+add(6, () => `<div class="glow"></div><div class="rel center" style="display:flex;flex-direction:column">
+  <h2 class="huge" style="font-size:19cqw;margin:5cqw 0 7cqw"><span class="left" style="display:block">Amar</span><em class="left" style="--d:.25s">Classico</em></h2>
+  <p class="sub a" style="--d:.7s">my favorite amar track<br>he lowk chill fr</p></div>`, {label:'Classico', });
+add(6, () => `<div class="glow"></div><div class="rel center" style="display:flex;flex-direction:column;width:100%">
+  <p class="kicker a">Amar Classico</p>
+  <div class="player flip">Press play on SoundCloud ↓</div>
+  <h2 class="title slam" style="font-size:10.5cqw;--d:.5s">${esc(CLASSIC.title)}</h2><p class="artist a" style="--d:.7s">${esc(CLASSIC.artist)}</p>
+  <a class="btn a" style="--d:.9s;margin-top:5cqw" href="${CLASSIC.url}" target="_blank" rel="noopener noreferrer">Listen on SoundCloud ↗</a></div>`,
+  {quiet:true, enter: el => { const f = document.createElement('iframe'); f.title = 'SoundCloud player'; f.allow = 'autoplay';
+    f.src = 'https://w.soundcloud.com/player/?visual=true&auto_play=false&show_comments=false&color=%23a3e635&url=' + encodeURIComponent(CLASSIC.url);
+    el.querySelector('.player').append(f); }});
+
+/* performance of the year */
+const stage = `<div class="venue"><i class="moon"></i><i class="beam"></i><i class="beam b2"></i><i class="beam b3"></i>
+  <div class="stones">${[9,14,8,12,16,9,13].map(h=>`<i style="height:${h}cqw"></i>`).join('')}</div><small class="credit"></small></div>`;
+let venue = null;
+function showVenue(el){
+  const box = el.querySelector('.venue');
+  if(!venue || !box || box.querySelector('img')) return;
+  const i = new Image(); i.src = venue.url; i.alt = 'Hollywood Forever Cemetery'; box.prepend(i);
+  box.querySelector('.credit').textContent = venue.credit;
+}
+async function loadVenue(){
+  const own = await tryImage(PERFORMANCE_PHOTO);
+  if(own) venue = {url:own, credit:''};
+  else {
+    /* free-licensed venue photo from Wikipedia / Wikimedia Commons, with its credit */
+    const api = 'https://en.wikipedia.org/w/api.php?action=query&format=json&';
+    const a = await jsonp(api + 'prop=pageimages&piprop=thumbnail%7Cname&pilicense=free&pithumbsize=1000&titles=Hollywood%20Forever%20Cemetery');
+    const page = a && a.query && Object.values(a.query.pages)[0];
+    if(!page || !page.thumbnail) return;
+    const b = await jsonp(api + 'prop=imageinfo&iiprop=extmetadata&titles=' + encodeURIComponent('File:' + page.pageimage));
+    const info = b && b.query && Object.values(b.query.pages)[0].imageinfo;
+    if(!info) return; /* no credit available, so keep the drawn scene */
+    const m = info[0].extmetadata, plain = v => new DOMParser().parseFromString(v ? v.value : '', 'text/html').body.textContent.trim();
+    venue = {url:page.thumbnail.source, credit:`Photo: ${plain(m.Artist) || 'Wikimedia Commons'} · ${plain(m.LicenseShortName)} · Wikimedia`};
+  }
+  if(scene.lastElementChild) showVenue(scene.lastElementChild);
+}
+add(7, () => `<div class="rays"></div><div class="rel center" style="display:flex;flex-direction:column">
+  <h2 class="huge" style="font-size:12.4cqw"><span class="left" style="display:block">Performance</span><em class="slam" style="--d:.4s">of the Year</em></h2>
+  <p class="sub a" style="--d:.9s;margin-top:8cqw">and the award goes to…</p></div>`, {label:'Performance'});
+add(7, () => `<div class="rel center" style="display:flex;flex-direction:column">
+  <p class="kicker a">Performance of the Year</p><div class="flip" style="width:100%;margin:5cqw 0">${stage}</div>
+  <h2 class="title slam" style="font-size:13cqw;--d:.5s">${esc(SHOW.artist)}</h2>
+  <p class="a" style="--d:.8s;font-size:5cqw;font-weight:600;line-height:1.25;margin-top:4cqw">${esc(SHOW.title)}</p>
+  <p class="artist a" style="--d:1s;font-size:3.4cqw">${esc(SHOW.place)}</p>
+  <a class="btn a" style="--d:1.2s;margin-top:5cqw" href="${SHOW.url}" target="_blank" rel="noopener noreferrer">Watch the set ↗</a></div>`, {enter: showVenue});
+
+/* fish detector */
+const fishSvg = `<svg class="fish" viewBox="0 0 200 110" aria-hidden="true">
+  <path fill="#84cc16" d="M52 55 6 12q18 43 0 86zM92 26l34-22 4 26zM96 84l20 20 8-20z"/>
+  <path fill="#e5e5e5" d="M40 55Q90 8 150 28q34 12 46 27-12 15-46 27Q90 102 40 55z"/>
+  <path fill="#a3a3a3" d="M40 55q55-20 108-27-60-14-108 27z"/><path fill="none" stroke="#737373" stroke-width="2" d="M150 34q-14 21 0 42"/>
+  <circle cx="170" cy="49" r="8" fill="#171717"/><circle cx="173" cy="46" r="2.5" fill="#fff"/></svg>`;
+add(8, () => `<div class="rel center" style="display:flex;flex-direction:column;gap:5cqw">
+  <h2 class="huge a" style="font-size:15cqw">What fish<em>am I?</em></h2>
+  <div class="sonar slam"><i></i>${fishSvg.replace('class="fish"','class="fish shadow"')}</div>
+  <p class="sub a" style="--d:.8s">scanning my taste... tap for results</p></div>`, {label:'Fish Check'});
+add(8, () => `<div class="rays"></div><div class="rel center" style="display:flex;flex-direction:column">
+  <p class="kicker a">Match found. I am a</p>
+  <div class="slam" style="width:84cqw;margin:8cqw 0;--d:.2s">${fishSvg}</div>
+  <h2 class="huge slam" style="font-size:19cqw;--d:.6s"><em>${esc(FISH.name)}</em></h2>
+  <p class="sub a" style="--d:1.1s;margin-top:7cqw">${esc(FISH.why)}</p></div>`);
+
+const list = s => `<div class="box"><h3>${esc(s.name)}</h3><ol>${s.items.map(([a,t],i)=>`<li${t.length>24?' class="long"':''}><i>${i+1}</i><span><strong>${esc(t)}</strong><small>${esc(a)}</small></span></li>`).join('')}</ol></div>`;
+add(9, () => `<p class="kicker a">The receipts</p><h2 class="a" style="--d:.1s"><span>Amar's <em>2026</em></span><span class="big">Wrapped</span></h2>
+  <div class="grid">${SECTIONS.map((s,i)=>`<div class="a" style="display:grid;min-height:0;--d:${.2+i*.12}s">${list(s)}</div>`).join('')}
+    <div class="box hi slam" style="--d:.8s"><h3>Hidden Gem</h3><p>${esc(GEM)}</p><small>calling it now</small></div>
+    <div class="box hi slam" style="--d:.95s"><h3>Amar Classico</h3><p>${esc(CLASSIC.title)}</p><small>${esc(CLASSIC.artist)}</small></div>
+    <div class="box hi slam" style="--d:1.1s"><h3>Performance of the Year</h3><p>${esc(SHOW.artist)}</p><small>@ Hollywood Forever Cemetery</small></div>
+    <div class="box hi slam" style="--d:1.25s"><h3>My fish</h3><p>${esc(FISH.name)}</p><small>certified by the detector</small></div></div>
+  <div class="actions"><button class="btn" data-act="save">↓ Save card</button><button class="btn" data-act="replay">↻ Replay</button></div>`,
+  {cls:'end', label:'The Receipts', });
+
+/* ---------- save the summary as a 1080×1920 PNG ---------- */
+function saveCard(){
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920;
+  const x = c.getContext('2d');
+  const box = (l,t,w,h,col) => { x.fillStyle = col; x.beginPath(); x.roundRect ? x.roundRect(l,t,w,h,32) : x.rect(l,t,w,h); x.fill(); };
+  const text = (s,l,t,font,col,max) => { x.font = font; x.fillStyle = col; x.fillText(s,l,t,max); };
+  const F = (w,s) => `${w} ${s}px Inter, sans-serif`, M = s => `${s}px ui-monospace, Menlo, monospace`;
+  x.fillStyle = '#171717'; x.fillRect(0,0,1080,1920);
+  text('THE RECEIPTS',60,110,M(30),'#a3e635');
+  text("AMAR'S",60,255,F(700,138),'#f5f5f5'); const w = x.measureText("AMAR'S ").width; text('2026',60+w,255,F(700,138),'#a3e635',1020-w);
+  text('WRAPPED',60,425,F(700,190),'#f5f5f5',960);
+  SECTIONS.forEach((s,n) => {
+    const l = 60 + (n%2)*490, t = 465 + Math.floor(n/2)*498;
+    box(l,t,470,478,'#262626'); text(s.name.toUpperCase(),l+30,t+55,M(28),'#a3e635');
+    s.items.forEach(([a,title],i) => { const y = t+112+i*77;
+      text(String(i+1),l+30,y,M(26),'#737373'); text(title,l+70,y,F(600,32),'#f5f5f5',370); text(a,l+70,y+34,F(400,24),'#a3a3a3',370); });
+  });
+  [['HIDDEN GEM',GEM,'calling it now'],['AMAR CLASSICO',CLASSIC.title,CLASSIC.artist],['PERFORMANCE OF THE YEAR',SHOW.artist,'@ Hollywood Forever Cemetery'],['MY FISH',FISH.name,'certified by the detector']].forEach(([h,m,f],n) => {
+    const l = 60 + (n%2)*490, t = 1465 + Math.floor(n/2)*180;
+    box(l,t,470,162,'#a3e635');
+    text(h,l+30,t+45,M(24),'#1a2e05',410); text(m,l+30,t+98,F(700,40),'#0a0a0a',410); text(f,l+30,t+138,M(22),'#0a0a0a',410);
+  });
+  text('AMARTFOLIO.COM',60,1865,M(30),'#737373');
+  const link = document.createElement('a'); link.download = 'amar-2026-wrapped.png'; link.href = c.toDataURL('image/png'); link.click();
+}
+
+/* ---------- background music ---------- */
+const music = new Audio(MUSIC_FILE);
+music.loop = true;
+music.volume = MUSIC_VOLUME;
+const soundBtn = document.querySelector('#sound');
+let muted = false, started = false;
+try{ muted = localStorage.getItem('wrapped:muted') === '1'; }catch(e){}
+/* plays unless muted, tab hidden, or on the slide with the SoundCloud player */
+function syncMusic(){
+  const hush = muted || document.hidden || !!(slides[at] && slides[at].quiet);
+  if(hush) music.pause();
+  else if(started) music.play().catch(() => {});
+  soundBtn.classList.toggle('muted', muted);
+  soundBtn.setAttribute('aria-pressed', muted);
+  soundBtn.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
+}
+/* browsers block sound until the visitor taps, clicks or presses a key */
+const startMusic = () => { started = true; if(music.paused) syncMusic(); };
+['click','keydown','touchend'].forEach(type => addEventListener(type, startMusic));
+soundBtn.addEventListener('click', () => {
+  muted = !muted; started = true;
+  try{ localStorage.setItem('wrapped:muted', muted ? '1' : '0'); }catch(e){}
+  syncMusic();
+});
+document.addEventListener('visibilitychange', syncMusic);
+music.addEventListener('error', () => { soundBtn.hidden = true; }); /* no file, no button */
+
+/* ---------- player ---------- */
+let at = 0, busy = false;
+const scene = $('#scene'), bars = $('#bars');
+const SECTION_COUNT = slides[slides.length-1].section + 1;
+for(let n=0;n<SECTION_COUNT;n++){
+  const b = document.createElement('button'); b.setAttribute('aria-label','Jump to part '+(n+1)); b.innerHTML = '<i><b></b></i>';
+  b.onclick = () => go(slides.findIndex(s => s.section===n)); bars.append(b);
+}
+$('#run').innerHTML = ['Albums','Top Songs','Feel This','Unc List','Hidden Gem','Amar Classico','Performance','Fish Check','2026'].map(t=>`<span>${t}</span><b>•</b>`).join('').repeat(4);
+
+function paint(){
+  const s = slides[at], el = document.createElement('section');
+  el.className = 'layer ' + s.cls; el.innerHTML = s.html();
+  return el;
+}
+function chrome(){
+  const cur = slides[at];
+  $('#stage').classList.toggle('light', cur.cls==='feel');
+  $('#stage').classList.toggle('receipts', cur.cls==='end');
+  syncMusic();
+  [...bars.children].forEach((b,n) => {
+    const mine = slides.filter(s => s.section===n), done = mine.filter(s => slides.indexOf(s) <= at).length;
+    b.querySelector('b').style.width = (done/mine.length*100) + '%';
+  });
+  $('#prev').disabled = at===0; $('#next').disabled = at===slides.length-1;
+  try{ history.replaceState(null,'', at ? '#s'+at : location.pathname + location.search); }catch(e){}
+  return cur;
+}
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function go(to){
+  if(busy || to<0 || to>=slides.length || to===at) return;
+  busy = true;
+  const dir = to>at ? 1 : -1, old = scene.lastElementChild, chapter = slides[to].section !== slides[at].section;
+  at = to; chrome();
+  const el = paint(), s = slides[at];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = 'cubic-bezier(.75,0,.2,1)';
+  if(calm){ scene.replaceChildren(el); }
+  else if(chapter){
+    /* chapter change: striped curtain carrying the section name */
+    const c = document.createElement('div'); c.className = 'curtain';
+    const word = esc(s.label || slides.find(p => p.section===s.section).label || 'Wrapped');
+    c.innerHTML = Array.from({length:8},()=>`<i>${(word+' • ').repeat(5)}</i>`).join('');
+    $('#stage').append(c);
+    const run = (from,till) => Promise.all([...c.children].map((bar,i) => bar.animate(
+      [{transform:`translateX(${from(i)}%)`},{transform:`translateX(${till(i)}%)`}],
+      {duration:420, delay:i*28, easing:ease, fill:'both'}).finished));
+    const side = i => (i%2 ? -1 : 1) * dir * 101;
+    await run(side, () => 0);
+    el.style.visibility = 'hidden'; scene.replaceChildren(el);
+    await wait(160);
+    scene.replaceChildren(paint()); /* repaint so entrances start as the curtain opens */
+    await run(() => 0, i => -side(i));
+    c.remove();
+  } else {
+    scene.append(el);
+    const moves = [
+      [{clipPath:'circle(0% at 80% 85%)'},{clipPath:'circle(150% at 80% 85%)'}],
+      [{transform:`translateY(${dir*100}%)`},{transform:'none'}],
+      [{clipPath: dir>0 ? 'polygon(100% 0,100% 0,100% 100%,100% 100%)' : 'polygon(0 0,0 0,0 100%,0 100%)'},{clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'}],
+      [{transform:`translateX(${dir*100}%) rotate(${dir*14}deg) scale(.8)`},{transform:'none'}],
+      [{transform:'scale(0) rotate(-25deg)',borderRadius:'50%'},{transform:'none',borderRadius:'0%'}]
+    ];
+    old.animate([{transform:'none',filter:'brightness(1)'},{transform:'scale(.85)',filter:'brightness(.3)'}],{duration:620,easing:ease,fill:'forwards'});
+    await el.animate(moves[at % moves.length],{duration:620,easing:ease}).finished;
+    old.remove();
+  }
+  const live = scene.lastElementChild;
+  if(s.enter) s.enter(live);
+  busy = false;
+}
+$('#next').onclick = () => go(at+1);
+$('#prev').onclick = () => go(at-1);
+
+let sx = null, swiped = false;
+$('#stage').addEventListener('pointerdown', e => { sx = e.clientX; swiped = false; });
+$('#stage').addEventListener('pointerup', e => {
+  if(sx!==null && Math.abs(e.clientX-sx) > 45){ swiped = true; go(at + (e.clientX<sx ? 1 : -1)); }
+  sx = null;
+});
+$('#scene').addEventListener('click', e => {
+  const act = e.target.closest('[data-act]');
+  if(act) return act.dataset.act==='save' ? saveCard() : go(0);
+  if(swiped || e.target.closest('a,button,.player,.row') || at===slides.length-1) return;
+  const r = scene.getBoundingClientRect();
+  go(at + ((e.clientX - r.left) < r.width*.3 ? -1 : 1));
+});
+addEventListener('keydown', e => {
+  if(e.target.closest('button,a') && (e.key===' '||e.key==='Enter')) return;
+  if(['ArrowRight',' ','Enter'].includes(e.key)){ e.preventDefault(); go(at+1); }
+  if(['ArrowLeft','Backspace'].includes(e.key)){ e.preventDefault(); go(at-1); }
+});
+
+if(window.self !== window.top) $('#home').style.visibility = 'hidden';
+const start = parseInt(location.hash.slice(2),10);
+if(start>0 && start<slides.length) at = start;
+scene.append(paint()); chrome(); if(slides[at].enter) slides[at].enter(scene.lastElementChild);
+loadCovers();
+loadVenue();
+</script>
+</body>
+</html>
