@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amar's 2026 Wrapped | Amar Muratovic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>.no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }</style>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { lime: { 400: '#a3e635', 500: '#84cc16' } }, fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+    </script>
+</head>
+<body class="bg-neutral-900 text-neutral-100 antialiased selection:bg-lime-400 selection:text-black">
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-lime-400 text-black px-6 py-3 rounded-full font-mono text-sm opacity-0 translate-y-4 transition-all duration-300 z-[100] pointer-events-none shadow-lg">Email copied to clipboard!</div>
+
+    <header class="fixed top-0 left-0 right-0 p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference text-white">
+        <a href="index.html" class="uppercase font-medium tracking-tight hover:text-lime-400 transition-colors">← Back to Index</a>
+        <div class="uppercase font-medium tracking-tight">2026 Wrapped</div>
+    </header>
+
+    <style>
+        /* grayed "in progress" boxes */
+        .wip { background: repeating-linear-gradient(135deg, #262626 0 14px, #222 14px 28px); border: 1px dashed #525252; border-radius: .75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 1.5rem; text-align: center; }
+        .wip-tag { background: #525252; color: #e5e5e5; border-radius: 999px; padding: .4rem 1rem; font: 400 .75rem ui-monospace, Menlo, monospace; text-transform: uppercase; letter-spacing: .05em; }
+        .wip-note { color: #737373; font-size: .875rem; }
+        .wip-wide { aspect-ratio: 16 / 9; }
+        .wip-square { aspect-ratio: 1; }
+        .wip-text { min-height: 12rem; }
+    </style>
+
+    <section class="pt-32 pb-16 px-6 md:px-12 max-w-7xl mx-auto">
+        <h1 class="text-6xl md:text-9xl font-bold uppercase tracking-tighter mb-12 leading-none">Amar's<br><span class="text-lime-400">2026 Wrapped</span></h1>
+        
+        <div class="w-full h-[60vh] bg-neutral-900 border border-neutral-800 rounded-xl overflow-hidden mb-8 relative">
+            <img src="images/wrapped/wrapped-thumb.png" class="w-full h-full object-contain" alt="Amar's 2026 Wrapped screens">
+        </div>
+
+        <div class="mb-16 text-center">
+            <a href="wrapped.html" class="inline-block text-sm font-mono uppercase bg-lime-400 text-black border border-lime-400 px-8 py-4 rounded-full hover:bg-white hover:border-white transition-colors">▶ Play My Wrapped</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-20 border-b border-neutral-800 pb-16">
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Client</span>
+                <p>Personal Project</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Role</span>
+                <p>Creative Direction<br>& Design</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Scope</span>
+                <p>Motion, Interaction,<br>Web Design</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Year</span>
+                <p>2026</p>
+            </div>
+            <div>
+                <span class="block text-xs font-mono text-neutral-500 mb-2 uppercase">Credits</span>
+                <p>Code built with<br>Claude (AI)</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+            <div class="md:col-span-8 md:col-start-3">
+                <h3 class="text-2xl md:text-3xl font-medium mb-8 leading-snug">
+                    My year in music, told as a click-through story in the same visual language as my portfolio.
+                </h3>
+                <div class="space-y-8 text-neutral-400 text-lg leading-relaxed">
+                    <p>Amar's 2026 Wrapped is a vertical 9:16 sequence inspired by Spotify Wrapped. This is a personal project and is not affiliated with Spotify.</p>
+                    <p>The story moves through the albums I kept spamming, my favorite songs, the "Feel This" songs I would point anyone to first, and my Unc List of
+					music I'll be larping to when I become an uncle. Each list counts down from five to one. It then reveals my Hidden Gem, my Amar Classi
+					co, my Performance of the Year and which fish I am.</p>
+                    <p>Each chapter has its own motion idea, including a spinning record, equalizer bars, a full lime takeover, a mixtape and a sonar scan. 
+					Viewers can move forward and back, mute the background music, and finish on a single summary card they can save.</p>
+                    <p class="italic border-l-2 border-lime-400 pl-4">Much of the refinement was about taking things away. I cut extra labels, kept 
+					text off the cover art, cleaned up the record and the oversized numbers, and rebalanced the final card so it feels full without being overwhelming.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Sections</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">01</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Albums</h4>
+                <p class="text-neutral-400">The five albums I kept spamming this year, with a spinning record.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">02</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Top Songs</h4>
+                <p class="text-neutral-400">My personal favorites of the year, over a moving equalizer.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">03</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Feel This</h4>
+                <p class="text-neutral-400">If you listen to anything from the whole thing, make it one of these.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">04</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Unc List</h4>
+                <p class="text-neutral-400">Music I will be larping for if I become an uncle soon, on a mixtape.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">05</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Hidden Gem</h4>
+                <p class="text-neutral-400">JULY ON, who I am betting is going to blow up.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">06</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Amar Classico</h4>
+                <p class="text-neutral-400">qmqr, "QUIT SLAYIN WIT EM," with a SoundCloud player.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">07</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Performance of the Year</h4>
+                <p class="text-neutral-400">underscores and Friends b2b DJ set at Hollywood Forever Cemetery.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">08</span>
+                <h4 class="text-xl font-bold uppercase mb-2">Fish Check</h4>
+                <p class="text-neutral-400">A scan of my taste that decides what fish I am. Result: Milkfish.</p>
+            </div>
+            <div class="bg-neutral-800 rounded-xl p-6 border border-neutral-700 transition-all duration-500 hover:border-lime-400">
+                <span class="block text-xs font-mono text-lime-400 mb-3">09</span>
+                <h4 class="text-xl font-bold uppercase mb-2">The Receipts</h4>
+                <p class="text-neutral-400">One summary card with everything on it, which can be saved as an image.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Screens</h3>
+        <div class="relative group">
+            <div class="flex items-center overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar pb-4" id="carousel-wrapped">
+                <div class="snap-center shrink-0 w-[70%] md:w-[38%] lg:w-[28%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/wrapped/screen-title.jpg" alt="Title card" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[70%] md:w-[38%] lg:w-[28%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/wrapped/screen-feel.jpg" alt="Feel This chapter card" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[70%] md:w-[38%] lg:w-[28%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/wrapped/screen-gem.jpg" alt="Hidden Gem teaser" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[70%] md:w-[38%] lg:w-[28%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/wrapped/screen-fish.jpg" alt="Fish detector result" class="w-full h-auto block">
+                </div>
+                <div class="snap-center shrink-0 w-[70%] md:w-[38%] lg:w-[28%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                    <img src="images/wrapped/screen-receipts.jpg" alt="Final summary card" class="w-full h-auto block">
+                </div>
+            </div>
+            <button onclick="document.getElementById('carousel-wrapped').scrollBy({left: -500, behavior: 'smooth'})" class="left-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
+            <button onclick="document.getElementById('carousel-wrapped').scrollBy({left: 500, behavior: 'smooth'})" class="right-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
+        </div>
+    </section>
+
+    <!-- =====================  IN PROGRESS  =====================
+         To fill a box: replace the whole <div class="wip ..."> ... </div> with
+         <img src="images/wrapped/your-file.jpg" class="w-full h-auto block rounded-xl" alt="Describe it">
+         or with a <p> of text.
+         ========================================================== -->
+    <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Process</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="wip wip-square">
+                <span class="wip-tag">In progress</span>
+                <span class="wip-note">Early sketches</span>
+                <!-- IMAGE SPOT 1 -->
+            </div>
+            <div class="wip wip-square">
+                <span class="wip-tag">In progress</span>
+                <span class="wip-note">Layout explorations</span>
+                <!-- IMAGE SPOT 2 -->
+            </div>
+            <div class="wip wip-square">
+                <span class="wip-tag">In progress</span>
+                <span class="wip-note">Motion studies</span>
+                <!-- IMAGE SPOT 3 -->
+            </div>
+        </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-16">
+            <div class="wip wip-wide">
+                <span class="wip-tag">In progress</span>
+                <span class="wip-note">Mockup or screen recording</span>
+                <!-- IMAGE / VIDEO SPOT 4 -->
+            </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-16">
+        <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Reflection</h3>
+            <div class="wip wip-text">
+                <span class="wip-tag">In progress</span>
+                <span class="wip-note">What I learned and what I would change</span>
+                <!-- TEXT SPOT 5 -->
+            </div>
+    </section>
+
+    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-32 text-center">
+        <a href="wrapped.html" class="inline-block text-4xl md:text-6xl font-bold text-lime-400 underline decoration-lime-400 hover:text-white hover:decoration-white transition-colors duration-300">
+            View My Wrapped
+        </a>
+    </section>
+
+    <footer class="py-12 px-6 md:px-12 max-w-7xl mx-auto border-t border-neutral-800 flex flex-col md:flex-row justify-between items-center gap-8">
+        <a href="mailto:amarmuratovic2021+business@gmail.com" onclick="copyEmail(event)" class="inline-block text-sm font-mono uppercase border border-lime-400 text-lime-400 px-8 py-4 rounded-full hover:bg-lime-400 hover:text-black transition-colors">Get In Contact</a>
+        <a href="outside-the-spotlight.html" class="inline-block text-xl md:text-2xl font-bold hover:text-lime-400 transition-colors text-right">Next Project: Outside The Spotlight →</a>
+    </footer>
+
+    <script>
+        function copyEmail(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText('amarmuratovic2021+business@gmail.com').then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4'), 2000);
+                setTimeout(() => window.location.href = 'mailto:amarmuratovic2021+business@gmail.com', 800);
+            });
+        }
+    </script>
+</body>
+</html>
