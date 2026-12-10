@@ -141,22 +141,48 @@
                     <img src="images/wrapped/screen-receipts.jpg" alt="Final summary card" class="w-full h-auto block">
                 </div>
             </div>
-            <button onclick="document.getElementById('carousel-wrapped').scrollBy({left: -500, behavior: 'smooth'})" class="left-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
-            <button onclick="document.getElementById('carousel-wrapped').scrollBy({left: 500, behavior: 'smooth'})" class="right-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-0 group-hover:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
+            <button onclick="document.getElementById('carousel-wrapped').scrollBy({left: -500, behavior: 'smooth'})" aria-label="Scroll left" class="left-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-40 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
+            <button onclick="document.getElementById('carousel-wrapped').scrollBy({left: 500, behavior: 'smooth'})" aria-label="Scroll right" class="right-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-40 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
         </div>
     </section>
 
-    <!-- =====================  IN PROGRESS  =====================
-         To fill a box: replace the whole <div class="wip ..."> ... </div> with
-         <img src="images/wrapped/your-file.jpg" class="w-full h-auto block rounded-xl" alt="Describe it">
-         or with a <p> of text.
-         ========================================================== -->
     <section class="px-6 md:px-12 max-w-7xl mx-auto py-16 border-t border-neutral-800">
         <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Progress</h3>
         <div class="max-w-4xl mx-auto space-y-20">
             <div>
-                <h4 class="text-xl md:text-2xl font-bold uppercase mb-2">Title card</h4>
-                <p class="text-neutral-400 mb-6">Started as plain text and a start box. Now the logo sits behind it and “Tap to start” lives down in the nav.</p>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">Sketchbook</h4>
+                <div class="relative group">
+                    <div class="flex items-center overflow-x-auto snap-x snap-mandatory gap-6 no-scrollbar pb-4" id="carousel-sketch">
+                    <div class="snap-center shrink-0 w-[78%] md:w-[46%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                        <img src="images/wrapped/sketch-1.jpg" alt="Sketchbook page: the list of what goes in the Wrapped" loading="lazy" class="w-full h-auto block">
+                    </div>
+                    <div class="snap-center shrink-0 w-[78%] md:w-[46%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                        <img src="images/wrapped/sketch-2.jpg" alt="Sketchbook page: album countdown layouts, trophy and milkfish ideas" loading="lazy" class="w-full h-auto block">
+                    </div>
+                    <div class="snap-center shrink-0 w-[78%] md:w-[46%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                        <img src="images/wrapped/sketch-3.jpg" alt="Sketchbook page: navigation needs and logo sketches" loading="lazy" class="w-full h-auto block">
+                    </div>
+                    <div class="snap-center shrink-0 w-[78%] md:w-[46%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                        <img src="images/wrapped/sketch-4.jpg" alt="Sketchbook page: color notes and album screen layouts" loading="lazy" class="w-full h-auto block">
+                    </div>
+                    <div class="snap-center shrink-0 w-[78%] md:w-[46%] bg-neutral-800 rounded-xl overflow-hidden border border-neutral-700 relative transition-all duration-500 hover:border-lime-400 hover:shadow-[0_0_30px_rgba(163,230,53,0.15)]">
+                        <img src="images/wrapped/sketch-5.jpg" alt="Sketchbook page: Unc List mixtape card ideas" loading="lazy" class="w-full h-auto block">
+                    </div>
+                    </div>
+            <button onclick="document.getElementById('carousel-sketch').scrollBy({left: -500, behavior: 'smooth'})" aria-label="Scroll left" class="left-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-40 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&larr;</button>
+            <button onclick="document.getElementById('carousel-sketch').scrollBy({left: 500, behavior: 'smooth'})" aria-label="Scroll right" class="right-4 absolute top-1/2 -translate-y-1/2 bg-neutral-900 border border-neutral-700 p-4 rounded-full text-white opacity-40 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity hover:bg-lime-400 hover:text-black hover:scale-110 duration-300 z-10">&rarr;</button>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">Building the logo</h4>
+                <img src="images/wrapped/process-illustrator.jpg" loading="lazy" class="w-full h-auto block rounded-lg md:rounded-xl border border-neutral-700" alt="The logo open in Illustrator, flat and 3D versions side by side">
+            </div>
+            <div>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">FL Studio</h4>
+                <img src="images/wrapped/process-flstudio.jpg" loading="lazy" class="w-full h-auto block rounded-lg md:rounded-xl border border-neutral-700" alt="An FL Studio session">
+            </div>
+            <div>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">Title card</h4>
                 <div class="grid grid-cols-3 gap-3 md:gap-6">
                 <figure>
                     <img src="images/wrapped/progress-title-1.jpg" width="608" height="1080" loading="lazy" class="w-full h-auto block rounded-lg md:rounded-xl border border-neutral-700" alt="Title card, before version">
@@ -173,8 +199,7 @@
                 </div>
             </div>
             <div>
-                <h4 class="text-xl md:text-2xl font-bold uppercase mb-2">Album countdown</h4>
-                <p class="text-neutral-400 mb-6">A crossed-out box first, then placeholder gradients, then the real cover with my mark in the nav.</p>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">Album countdown</h4>
                 <div class="grid grid-cols-3 gap-3 md:gap-6">
                 <figure>
                     <img src="images/wrapped/progress-album-1.jpg" width="608" height="1080" loading="lazy" class="w-full h-auto block rounded-lg md:rounded-xl border border-neutral-700" alt="Album countdown, before version">
@@ -191,8 +216,7 @@
                 </div>
             </div>
             <div>
-                <h4 class="text-xl md:text-2xl font-bold uppercase mb-2">Unc List</h4>
-                <p class="text-neutral-400 mb-6">A rough tape idea turned into a white mixtape, then went lime and got properly certified unc.</p>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">Unc List</h4>
                 <div class="grid grid-cols-3 gap-3 md:gap-6">
                 <figure>
                     <img src="images/wrapped/progress-unc-1.jpg" width="608" height="1080" loading="lazy" class="w-full h-auto block rounded-lg md:rounded-xl border border-neutral-700" alt="Unc List, before version">
@@ -209,8 +233,7 @@
                 </div>
             </div>
             <div>
-                <h4 class="text-xl md:text-2xl font-bold uppercase mb-2">Final card</h4>
-                <p class="text-neutral-400 mb-6">This one changed the most. It had to hold everything without feeling crammed.</p>
+                <h4 class="text-xl md:text-2xl font-bold uppercase mb-6">Final card</h4>
                 <div class="grid grid-cols-3 gap-3 md:gap-6">
                 <figure>
                     <img src="images/wrapped/progress-final-1.jpg" width="608" height="1080" loading="lazy" class="w-full h-auto block rounded-lg md:rounded-xl border border-neutral-700" alt="Final card, before version">
@@ -230,19 +253,11 @@
     </section>
 
     <section class="px-6 md:px-12 max-w-7xl mx-auto pb-16">
-            <div class="wip wip-wide">
-                <span class="wip-tag">In progress</span>
-                <span class="wip-note">Mockup or screen recording</span>
-                <!-- IMAGE / VIDEO SPOT 4 -->
-            </div>
-    </section>
-
-    <section class="px-6 md:px-12 max-w-7xl mx-auto pb-16">
         <h3 class="text-xs font-mono text-lime-400 mb-8 uppercase tracking-wider">Reflection</h3>
-            <div class="wip wip-text">
-                <span class="wip-tag">In progress</span>
-                <span class="wip-note">What I learned and what I would change</span>
-                <!-- TEXT SPOT 5 -->
+            <div class="max-w-2xl mx-auto space-y-8 text-neutral-400 text-lg leading-relaxed">
+                <p>Honestly this was lowkey fun to design. It started as a list and a bunch of rough boxes in a notebook, and it kept getting better every time I went back in. Each round I'd cut something, move something or fix whatever was bugging me, and slowly it started feeling like mine.</p>
+                <p>My favorite part was the branding. I didn't plan on making a logo, but the A with a music note and a play button ended up holding the whole thing together, from the big title card down to the little mark in the nav. It was cool getting to build a tiny brand around a personal project.</p>
+                <p>It also got me thinking about the team at Spotify that makes the real Wrapped. Mine is tiny next to theirs, but I still ran into the same kind of questions: what makes the cut, what order feels right, how it feels to tap through it. It was a fun little glimpse into how a team like that might work through it.</p>
             </div>
     </section>
 
