@@ -56,6 +56,21 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#f5f5f5;color:#0a0a0a;font-size:13px;font-weight:500;text-transform:uppercase;text-decoration:none}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);display:block}
 .back-link{transition:color .2s}
+.stage-box{height:clamp(420px,72vh,780px)}
+@media(max-width:1023px){
+ .wd-grid{display:flex!important;flex-direction:column;align-items:stretch!important;gap:14px}
+ .viewer-card{display:contents}
+ .vc-scenes{order:1;margin:0!important}.vc-skin{order:2;margin:0!important}
+ .vc-stage{order:3;position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0;margin:-8px 0}
+ .stage-box{height:min(86vw,42vh)}
+ .vc-hint{display:none}
+ .vc-actions{order:4;margin:0!important}
+ .wd-right{order:5}
+ .modes{position:sticky;top:calc(min(86vw,42vh) + 8px);z-index:5;box-shadow:0 10px 18px -8px rgba(0,0,0,.7)}
+ .mode{padding:9px 12px!important}
+ .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+ .nudge{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;background:#1d2414!important;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px}
 .mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:18px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s,color .15s}
 .mode .n{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mut)}
@@ -1083,7 +1098,7 @@ function Stage({c,t,scene,skin,live,setLive}){
  useEffect(()=>{const e=eng.current;if(!e)return;const id=setTimeout(()=>{e.build(c,scene,skin).then(()=>setBusy(false)).catch(er=>{console.error(er);setErr('Something went wrong drawing this design: '+er.message)})},60);return()=>clearTimeout(id)},[c,scene,skin]);
  useEffect(()=>{eng.current&&eng.current.setTime(t)},[t.h,t.m,t.s]);
  const reset=()=>{const e=eng.current;if(e&&e.cur){e.setView(scene,e.cur.dims,true);e.dirty=true}};
- return html`<div className="relative w-full rounded-xl overflow-hidden" style=${{height:'clamp(420px,72vh,780px)',background:'#1a1a1a'}}>
+ return html`<div className="stage-box relative w-full rounded-xl overflow-hidden" style=${{background:'#1a1a1a'}}>
   <div ref=${ref} style=${{position:'absolute',inset:0}}></div>
   ${busy&&!err&&html`<p style=${{position:'absolute',left:16,top:14,margin:0,color:'#a3a3a3',fontSize:13,fontFamily:'var(--mono)',textTransform:'uppercase',letterSpacing:'.05em'}}>Building your watch…</p>`}
   ${err&&html`<p style=${{position:'absolute',inset:'auto 16px 16px 16px',margin:0,background:'#fff',color:'#111',padding:12,borderRadius:10,fontSize:14}}>${err}</p>`}
@@ -1213,7 +1228,7 @@ function App(){
  /* slide the panels below the nudge down once when it first appears (transform only, so it stays smooth while the watch rebuilds) */
  const nudgeRef=useRef(null);if(!nudgeRef.current)nudgeRef.current=el=>{if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=el.offsetHeight+20;let sib=el.nextElementSibling;while(sib){sib.animate([{transform:`translateY(-${h}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});sib=sib.nextElementSibling}};
  const panelRef=useRef(null);
- const go=m=>{setMode(m);if(m==='build')setNext('');const el=panelRef.current;if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'})};
+ const go=m=>{setMode(m);if(m==='build')setNext('');const el=panelRef.current;if(!el)return;if(matchMedia('(min-width:1024px)').matches){if(el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'})}else{const md=el.querySelector('.modes'),st=md?parseFloat(getComputedStyle(md).top)||0:0,y=el.getBoundingClientRect().top+scrollY-st;if(scrollY>y)scrollTo({top:y,behavior:'smooth'})}};
  const [live,setLive]=useState(true);
  const [now,setNow]=useState(()=>new Date());
  const [saved,setSaved]=useState(()=>{const s=load('wd.saved',[]);return Array.isArray(s)?s.map(x=>({n:String(x.n||'Design').slice(0,30),c:clean(x.c)})):[]});
@@ -1257,27 +1272,27 @@ function App(){
 
  const scenes=[['studio','Studio'],['wrist','On the wrist'],['desk','On the desk'],['night','Lume at night']];
  return html`<div>
-  <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
-   <section className="card p-3 sm:p-5 lg:sticky lg:top-4">
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-3" role="group" aria-label="Scene">${scenes.map(([v,l])=>html`<button key=${v} type="button" className=${'seg w-full'+(scene===v?' on':'')} aria-pressed=${scene===v} onClick=${()=>setScene(v)}>${l}</button>`)}</div>
-    ${scene==='wrist'&&html`<div className="mb-3"><div className="grid gap-1.5" style=${{gridTemplateColumns:'repeat(12,minmax(0,1fr))'}}>${SKIN.map(([h],i)=>html`<button key=${h} type="button" aria-label=${'Skin tone '+(i+1)} aria-pressed=${skin===h} onClick=${()=>setSkin(h)} style=${{background:h,aspectRatio:'1',width:'100%',maxWidth:44,justifySelf:'center',borderRadius:'50%',border:'3px solid var(--card)',boxShadow:skin===h?'0 0 0 2px var(--acc)':'0 0 0 1px #444',cursor:'pointer'}}/>`)}</div></div>`}
-    <${Stage} c=${c} t=${t} scene=${scene} skin=${skin} live=${live} setLive=${setLive}/>
-    <p className="text-[13px] mt-2" style=${{color:'var(--mut)'}}>Drag to turn the watch. Pinch, Ctrl-scroll or the + and − buttons zoom.</p>
-    <div className="flex gap-2 mt-3">
+  <div className="wd-grid grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] items-start">
+   <section className="viewer-card card p-3 sm:p-5 lg:sticky lg:top-4">
+    <div className="vc-scenes grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-3" role="group" aria-label="Scene">${scenes.map(([v,l])=>html`<button key=${v} type="button" className=${'seg w-full'+(scene===v?' on':'')} aria-pressed=${scene===v} onClick=${()=>setScene(v)}>${l}</button>`)}</div>
+    ${scene==='wrist'&&html`<div className="vc-skin mb-3"><div className="grid gap-1.5" style=${{gridTemplateColumns:'repeat(12,minmax(0,1fr))'}}>${SKIN.map(([h],i)=>html`<button key=${h} type="button" aria-label=${'Skin tone '+(i+1)} aria-pressed=${skin===h} onClick=${()=>setSkin(h)} style=${{background:h,aspectRatio:'1',width:'100%',maxWidth:44,justifySelf:'center',borderRadius:'50%',border:'3px solid var(--card)',boxShadow:skin===h?'0 0 0 2px var(--acc)':'0 0 0 1px #444',cursor:'pointer'}}/>`)}</div></div>`}
+    <div className="vc-stage"><${Stage} c=${c} t=${t} scene=${scene} skin=${skin} live=${live} setLive=${setLive}/></div>
+    <p className="vc-hint text-[13px] mt-2" style=${{color:'var(--mut)'}}>Drag to turn the watch. Pinch, Ctrl-scroll or the + and − buttons zoom.</p>
+    <div className="vc-actions flex gap-2 mt-3">
      <button type="button" className="btn flex-auto px-4 whitespace-nowrap" disabled=${!hist.current.length} onClick=${undo}>Undo</button>
      <button type="button" className="btn flex-auto px-4 whitespace-nowrap" onClick=${randomize}>Surprise me</button>
      <button type="button" className="btn flex-auto px-4 whitespace-nowrap" onClick=${keep}><span className="hidden sm:inline">Save to collection</span><span className="sm:hidden">Save</span></button>
     </div>
    </section>
 
-   <section className="grid gap-5" ref=${panelRef} style=${{scrollMarginTop:16}}>
+   <section className="wd-right grid gap-5" ref=${panelRef} style=${{scrollMarginTop:16}}>
     <div className="card modes" role="tablist" aria-label="How do you want to design it?">${[['presets','01','Presets','Start from a style'],['describe','02','Describe','Type the watch you want'],['build','03','Build','Change it part by part']].map(([v,n,t,sub])=>html`<button key=${v} type="button" role="tab" aria-selected=${mode===v} className=${'mode'+(mode===v?' on':'')} onClick=${()=>go(v)}><span className="n">${n}</span><b>${t}</b><small>${sub}</small></button>`)}</div>
 
     ${next&&mode!=='build'&&html`<div ref=${nudgeRef.current} className="nudge" role="status"><p><b>${next}</b> <span style=${{color:'var(--mut)'}}>Now make it yours.</span></p><button type="button" className="btn pri" onClick=${()=>go('build')}>Build it part by part →</button></div>`}
 
     ${mode==='presets'&&html`<div className="card p-5">
      <p className="label">01 · Presets</p><h2 className="text-[clamp(28px,3.4vw,40px)] leading-none mb-4">Start from a style</h2>
-     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${PRESETS.map((p,i)=>html`<button key=${i} type="button" className="thumb" onClick=${()=>{replace({...p.c,logo:c.logo});say(p.n+' loaded, with your logo kept.');setNext(p.n+' loaded.');const el=panelRef.current;if(el&&matchMedia('(min-width:1024px)').matches&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'})}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div></button>`)}</div>
+     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${PRESETS.map((p,i)=>html`<button key=${i} type="button" className="thumb" onClick=${()=>{replace({...p.c,logo:c.logo});setNext(p.n+' loaded.');const el=panelRef.current;if(el&&matchMedia('(min-width:1024px)').matches&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'})}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div></button>`)}</div>
     </div>`}
 
     ${mode==='describe'&&html`<div className="card p-5">
@@ -1299,7 +1314,7 @@ function App(){
 
     ${saved.length>0&&mode==='presets'&&html`<div>
      <p className="label">Saved</p><h2 className="text-[clamp(28px,3.4vw,40px)] leading-none mb-4">Your collection</h2>
-     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${saved.map((p,i)=>html`<div key=${i} className="thumb" role="button" tabIndex="0" onClick=${()=>{replace(p.c);say(p.n+' loaded.');setNext(p.n+' loaded.')}} onKeyDown=${e=>{if(e.key==='Enter')replace(p.c)}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div><button type="button" aria-label=${'Remove '+p.n} className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full text-sm" style=${{background:'var(--card)',border:'1px solid var(--line)'}} onClick=${e=>{e.stopPropagation();setSaved(s=>s.filter((_,j)=>j!==i))}}>✕</button></div>`)}</div>
+     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${saved.map((p,i)=>html`<div key=${i} className="thumb" role="button" tabIndex="0" onClick=${()=>{replace(p.c);setNext(p.n+' loaded.')}} onKeyDown=${e=>{if(e.key==='Enter')replace(p.c)}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div><button type="button" aria-label=${'Remove '+p.n} className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full text-sm" style=${{background:'var(--card)',border:'1px solid var(--line)'}} onClick=${e=>{e.stopPropagation();setSaved(s=>s.filter((_,j)=>j!==i))}}>✕</button></div>`)}</div>
     </div>`}
 
    </section>
