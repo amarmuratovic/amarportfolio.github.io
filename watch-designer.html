@@ -55,11 +55,26 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 @keyframes tick{to{transform:translateX(-50%)}}
 .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;background:#f5f5f5;color:#0a0a0a;font-size:13px;font-weight:500;text-transform:uppercase;text-decoration:none}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--acc);display:block}
+.back-link{transition:color .2s}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border-radius:18px;border:0;background:transparent;color:var(--ink);text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.mode .n{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mut)}
+.mode b{font-size:clamp(15px,1.6vw,19px);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.mode small{font-size:12px;line-height:1.25;color:var(--mut)}
+.mode:hover{background:var(--card2)}
+.mode.on{background:var(--acc);color:#0a0a0a}.mode.on .n,.mode.on small{color:#2b3a0c}
+.nudge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:9px 9px 9px 16px;border-radius:999px;border:1px solid var(--acc);background:rgba(163,230,53,.08);animation:nudgeIn .32s cubic-bezier(.2,.8,.2,1) both;will-change:transform,opacity;transform-origin:top center}
+.nudge p{margin:0;font-size:13.5px;line-height:1.3}
+.nudge .btn{min-height:34px;padding:0 14px;font-size:12.5px}
+@keyframes nudgeIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.nudge{animation:none}}
+@media(max-width:520px){.nudge{border-radius:18px}}
+@media(max-width:520px){.mode small{display:none}}.back-link:hover{color:var(--acc)!important}
 </style>
 <header class="px-[max(4vw,16px)] pt-8 pb-2 max-w-[1400px] mx-auto">
-  <div class="flex flex-wrap items-center justify-between gap-3 mb-3"><p class="label flex flex-wrap gap-x-5" style="margin:0">Interactive 3D configurator <span style="color:var(--mut)">Built by Amar Muratovic</span></p><a class="pill" href="https://amartfolio.com/"><i></i>Portfolio</a></div>
+  <div class="flex items-center justify-between gap-3 mb-6"><a href="index.html" class="back-link text-sm font-medium uppercase tracking-tight no-underline" style="color:var(--ink)">← Return to Portfolio</a><a class="pill" href="https://amartfolio.com/"><i></i>Portfolio</a></div>
+  <p class="label flex flex-wrap gap-x-5 mb-3" style="margin-top:0">Interactive 3D configurator <span style="color:var(--mut)">Built by Amar Muratovic</span></p>
   <h1 class="text-[clamp(40px,7.7vw,105px)] leading-[.84]">Watch<br><span style="color:var(--acc)">Designer</span></h1>
-  <p class="mt-6 max-w-[56ch] text-[17px]" style="color:#d4d4d4">Pick a preset or describe the watch you're picturing, then change it part by part.</p>
 </header>
 <div id="root" class="px-[max(4vw,16px)] max-w-[1400px] mx-auto pt-6 pb-10"><p style="color:var(--mut)">Loading the designer…</p></div>
 <footer class="border-t px-6 py-8 text-center" style="border-color:var(--line)">
@@ -112,7 +127,7 @@ const ACC=[['#ff5a1f','orange'],['#e01b24','red'],['#f2c230','yellow'],['#3aa0ff
 const SUBC=[['#14171b','black'],['#e8e9eb','silver-white'],['#f1eee6','eggshell'],['#0f2a5c','navy'],['#53606d','slate'],['#b3121b','red'],['#1e5a43','green'],['#d9c08a','champagne']];
 const SKIN=[['#fbe2d0','porcelain'],['#f3cfb3','fair'],['#ecbf9c','light'],['#e0ad88','light-medium'],['#d29b74','medium'],['#c48a62','tan'],['#b07652','olive'],['#9a6343','brown'],['#85543a','medium-deep'],['#6f4430','deep'],['#5a3626','rich'],['#45291d','ebony']];
 const LUMES={green:{n:'green',day:'#eef0e3',glow:'#a9ff94'},blue:{n:'blue',day:'#eef3f6',glow:'#7fd9ff'},vintage:{n:'vintage',day:'#e6cf98',glow:'#d3f28c'},white:{n:'white',day:'#f6f6f2',glow:'#d9ffe6'},orange:{n:'orange',day:'#f3d9bd',glow:'#ffa04a'}};
-const FONTS={grotesk:{n:'bold grotesk',f:"'Archivo',sans-serif",w:800,ls:.05,sz:.13,up:true,k:.72},tech:{n:'wide tech',f:"'Michroma',sans-serif",w:400,ls:.06,sz:.095,up:true,k:1.05},wide:{n:'extended',f:"'Syncopate',sans-serif",w:700,ls:.08,sz:.095,up:true,k:1.1},serif:{n:'engraved serif',f:"'Cinzel',serif",w:700,ls:.05,sz:.12,up:true,k:.82},script:{n:'script',f:"'Pinyon Script',cursive",w:400,ls:0,sz:.2,up:false,k:.48},condensed:{n:'condensed',f:"'Oswald',sans-serif",w:600,ls:.04,sz:.15,up:true,k:.52}};
+const FONTS={grotesk:{n:'bold grotesk',f:"'Archivo',sans-serif",w:800,ls:.05,sz:.13,up:true,k:.72},tech:{n:'wide tech',f:"'Michroma',sans-serif",w:400,ls:.06,sz:.095,up:true,k:1.05},wide:{n:'extended',f:"'Syncopate',sans-serif",w:700,ls:.08,sz:.095,up:true,k:1.1},serif:{n:'engraved serif',f:"'Cinzel',serif",w:700,ls:.05,sz:.12,up:true,k:.82},italic:{n:'italic serif',f:"'Cormorant Garamond',serif",w:600,st:'italic',ls:.03,sz:.15,up:false,k:.6},script:{n:'script',f:"'Pinyon Script',cursive",w:400,ls:0,sz:.2,up:false,tc:true,k:.48},condensed:{n:'condensed',f:"'Oswald',sans-serif",w:600,ls:.04,sz:.15,up:true,k:.52}};
 const LOGOF={silver:['#ffffff','#d2d5da','#7f858e','#f1f2f4'],gold:['#fff3c0','#e6bb52','#8f6618','#f8dd8c'],rose:['#ffe8dc','#dda08a','#8f5345','#f7cfbb'],white:['#f7f7f5','#f7f7f5','#f7f7f5','#f7f7f5'],black:['#151515','#151515','#151515','#151515']};
 const O={
  caseShape:[['round','Round'],['cushion','Cushion'],['octagon','Octagon'],['tonneau','Tonneau'],['square','Square']],
@@ -140,7 +155,7 @@ const O={
  secStyle:[['stick','Stick'],['lollipop','Lollipop'],['arrow','Arrow tip'],['none','None']],
  logoFont:Object.entries(FONTS).map(([k,v])=>[k,v.n[0].toUpperCase()+v.n.slice(1)]),
  logoFinish:[['silver','Silver'],['gold','Gold'],['rose','Rose gold'],['white','Printed white'],['black','Printed black']],
- emblem:[['none','None'],['shield','Shield'],['star','Star'],['anchor','Anchor'],['wings','Wings'],['arrow','Arrow'],['bolt','Bolt'],['monogram','Monogram']],
+ emblem:[['none','None'],['coronet','Coronet'],['chevron','Chevron'],['compass','Compass'],['facet','Facet'],['crest','Crest'],['anchor','Anchor'],['monogram','Monogram']],
  strap:[['leather','Leather'],['croc','Croc-grain'],['suede','Suede'],['canvas','Canvas'],['rally','Rally leather'],['braided','Braided perlon'],['rubber','Rubber'],['tropic','Waffle rubber'],['nato','NATO'],['bracelet3','3-link bracelet'],['bracelet5','5-link bracelet'],['rice','Beads of rice'],['mesh','Mesh']],
  stitch:[['tone','Tone-on-tone'],['cream','Cream'],['accent','Accent colour'],['none','None']]
 };
@@ -162,11 +177,11 @@ const PRESETS=[
  P('Diver',{bezelType:'dive',bezelColor:'#111214',crown:'guarded',complication:'time',date:'date',dialColor:'#14171b',dialFinish:'gloss',indices:'dots',track:'ticks',hands:'mercedes',secStyle:'lollipop',accent:'#f4f4f2',logoFinish:'white',sub:'DIVER 300M'}),
  P('Racing chronograph',{size:40,complication:'panda',bezelMat:'aluminum',dialColor:'#e8e9eb',dialFinish:'matte',subColor:'#14171b',indices:'batons',markColor:'#141414',handColor:'#d7d9dc',accent:'#e01b24',logoFinish:'black',strap:'leather',strapColor:'#a8683a',stitch:'cream'}),
  P('Field watch',{size:38,metal:'ti',finish:'bead',bezel:'none',crown:'small',complication:'time',dialColor:'#1e2a1f',dialFinish:'matte',indices:'arabic',markColor:'#f0e2b6',lume:'vintage',hands:'sword',handColor:'#f0e2b6',accent:'#e01b24',logoFont:'tech',logoFinish:'white',logoSize:.85,sub:'FIELD',strap:'nato',strapColor:'#4d5530',strap2:'#a8683a'}),
- P('Dress watch',{size:37,metal:'rose',finish:'polished',bezel:'thin',bezelType:'smooth',crown:'onion',lugs:'long',complication:'time',crystal:'box',dialColor:'#f1eee6',dialFinish:'guilloche',indices:'roman',markColor:'#141414',hands:'dauphine',handColor:'#c4806a',accent:'#0f2a5c',logoFont:'script',logoFinish:'black',sub:'AUTOMATIC',bottom:'SWISS MADE',strap:'croc',strapColor:'#5a3720'}),
+ P('Dress watch',{size:37,metal:'rose',finish:'polished',bezel:'thin',bezelType:'smooth',crown:'onion',lugs:'long',complication:'time',crystal:'box',dialColor:'#f1eee6',dialFinish:'guilloche',indices:'roman',markColor:'#141414',hands:'dauphine',handColor:'#c4806a',accent:'#0f2a5c',logoFont:'italic',logoFinish:'black',sub:'AUTOMATIC',bottom:'SWISS MADE',strap:'croc',strapColor:'#5a3720'}),
  P('Travel GMT',{size:40,bezelType:'gmt',bezelColor:'#0f2a5c',bezel2:'#8c111a',complication:'gmt',date:'date',cyclops:'on',dialColor:'#14171b',indices:'batons',track:'ticks',hands:'mercedes',accent:'#e01b24',sub:'GMT · 100M',strap:'bracelet5'}),
  P('Everyday watch',{size:38,bezel:'thin',bezelType:'smooth',crown:'small',complication:'time',date:'date',dialColor:'#1d4fa3',indices:'batons',track:'ticks',accent:'#f4f4f2',sub:'AUTOMATIC'}),
  P('Pilot',{size:44,finish:'bead',bezel:'none',crown:'pilot',lugs:'drilled',complication:'time',dialColor:'#14171b',dialFinish:'matte',indices:'arabic',track:'numbered',lume:'vintage',hands:'sword',accent:'#f4f4f2',logoFont:'tech',logoFinish:'white',logoSize:.8,sub:'',strap:'leather',strapColor:'#a8683a',stitch:'cream'}),
- P('Two-tone date',{size:41,accentMetal:'gold',bezel:'thin',bezelType:'fluted',crown:'small',complication:'time',date:'date',cyclops:'on',dialColor:'#d9c08a',indices:'batons',track:'ticks',markColor:'#141414',handColor:'#e8c675',accent:'#e8c675',logoFinish:'black',emblem:'shield',sub:'AUTOMATIC',strap:'bracelet5'}),
+ P('Two-tone date',{size:41,accentMetal:'gold',bezel:'thin',bezelType:'fluted',crown:'small',complication:'time',date:'date',cyclops:'on',dialColor:'#d9c08a',indices:'batons',track:'ticks',markColor:'#141414',handColor:'#e8c675',accent:'#e8c675',logoFinish:'black',emblem:'none',sub:'AUTOMATIC',strap:'bracelet5'}),
  P('Integrated sport',{caseShape:'octagon',size:41,bezelType:'smooth',crown:'small',lugs:'short',complication:'time',date:'date',dialColor:'#0f2a5c',dialFinish:'guilloche',indices:'batons',track:'none',logoFont:'wide',logoSize:.85,sub:'AUTOMATIC'}),
  P('Tool watch',{caseShape:'cushion',size:43,metal:'black',finish:'bead',bezelType:'dive',crown:'guarded',complication:'time',date:'date',dialColor:'#14171b',dialFinish:'matte',indices:'arabic',track:'ticks',markColor:'#f0e2b6',lume:'vintage',hands:'sword',handColor:'#d7d9dc',accent:'#ff5a1f',sub:'PROFESSIONAL',strap:'tropic'}),
  P('Moonphase',{size:39,metal:'gold',finish:'polished',bezel:'thin',bezelType:'smooth',crown:'onion',lugs:'long',complication:'moon',dialColor:'#0f2a5c',indices:'breguet',markColor:'#e8c675',hands:'breguet',handColor:'#e8c675',accent:'#e8c675',logoFont:'serif',logoFinish:'gold',sub:'AUTOMATIC',strap:'croc',strapColor:'#1b2a44'}),
@@ -194,11 +209,11 @@ function clean(x){
 /* ---------- emblems (unit size, centred) ---------- */
 const star=Array.from({length:10},(_,i)=>{const a=i/10*TAU,r=i%2?.42:1;return[(r*Math.sin(a)).toFixed(3),(-r*Math.cos(a)).toFixed(3)]}).map((p,i)=>(i?'L':'M')+p.join(',')).join('')+'Z';
 const EMB={
- arrow:'M0,-1L.78,-.05H.3V1H-.3V-.05H-.78Z',
- bolt:'M.3,-1L-.62,.12H-.06L-.32,1L.62,-.18H.06Z',
- shield:'M0,-1L.8,-.7L.74,.2Q.6,.75 0,1Q-.6,.75-.74,.2L-.8,-.7Z',
- star,
- wings:'M-.08,-.05C-.35,-.55-.85,-.62-1.3,-.5C-1,-.38-.85,-.3-.72,-.2C-.95,-.18-1.1,-.1-1.18,-.02C-.92,.04-.72,.04-.56,.02C-.7,.1-.8,.18-.86,.24C-.55,.25-.3,.18-.08,.1ZM.08,-.05C.35,-.55.85,-.62,1.3,-.5C1,-.38.85,-.3.72,-.2C.95,-.18,1.1,-.1,1.18,-.02C.92,.04.72,.04.56,.02C.7,.1.8,.18.86,.24C.55,.25.3,.18.08,.1ZM0,-.22A.2,.2 0 1,0 0,.18A.2,.2 0 1,0 0,-.22Z'
+ coronet:'M-.78,.42L-.9,-.42L-.44,.02L0,-.66L.44,.02L.9,-.42L.78,.42ZM-.78,.52H.78V.72H-.78ZM-0.78,-0.56A0.12,0.12 0 1,0 -1.02,-0.56A0.12,0.12 0 1,0 -0.78,-0.56ZM0.13,-0.8A0.13,0.13 0 1,0 -0.13,-0.8A0.13,0.13 0 1,0 0.13,-0.8ZM1.02,-0.56A0.12,0.12 0 1,0 0.78,-0.56A0.12,0.12 0 1,0 1.02,-0.56Z',
+ chevron:'M-.9,.55L0,-.62L.9,.55H.52L0,-.12L-.52,.55Z',
+ compass:'M0,-1L.16,-.16L1,0L.16,.16L0,1L-.16,.16L-1,0L-.16,-.16Z',
+ facet:'M0,-1L.64,0L0,1L-.64,0ZM0,-.6L-.36,0L0,.6L.36,0Z',
+ crest:'M0,-1L.8,-.7L.74,.2Q.6,.75 0,1Q-.6,.75-.74,.2L-.8,-.7ZM0,-.74L-.58,-.52L-.54,.16Q-.44,.56 0,.74Q.44,.56 .54,.16L.58,-.52Z'
 };
 
 /* ================= 3D ENGINE ================= */
@@ -236,7 +251,7 @@ function layoutOf(c){
  const embOn=c.emblem!=='none'&&!dayOn;
  const ly=-dr*(dayOn?.38:embOn?(chrono?.42:.4):(chrono?.47:.45));
  const ey=-dr*(chrono?.6:.58);
- const subY=chrono||comp==='moon'||comp==='smallsec'?ly+dr*(c.logoFont==='script'?.16:.14):dr*.38;
+ const subY=chrono||comp==='moon'||comp==='smallsec'?ly+dr*(c.logoFont==='script'||c.logoFont==='italic'?.16:.14):dr*.38;
  const Hc=(10.4+(chrono?3:0)+(c.size-40)*.12+(c.crystal==='box'?.6:0))*(c.thick||1);
  const zCase=Hc-2.6,zD=zCase+.06,zTop=bw?zCase+2.5:zCase+2.35;
  const sw=R*.98,lugW=R*.17,L=({short:1.05,standard:1.18,long:1.32,drilled:1.2})[c.lugs]*R;
@@ -338,15 +353,15 @@ function paintDial(c,Lt,S,t){
  if(Lt.hasDate){const s=Lt.cyc;x.save();if(Lt.dPos.r)x.rotate(Lt.dPos.r);win(Lt.dPos.x,Lt.dPos.y,Lt.dW*s,Lt.dH*s,String(t.d),Lt.dH*.68*s,0);x.restore()}
  if(Lt.dayOn)win(0,-dr*.6,dr*.36,dr*.13,t.dow,dr*.08,0);
  /* logo, emblem, print */
- const F=FONTS[c.logoFont],txt=F.up?c.logo.toUpperCase():c.logo,lfs=dr*F.sz*c.logoSize;
+ const F=FONTS[c.logoFont]||FONTS.grotesk,txt=F.up?c.logo.toUpperCase():F.tc?c.logo.toLowerCase().replace(/(^|[\s\-&.'])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()):c.logo,lfs=dr*F.sz*c.logoSize;
  const metal=['silver','gold','rose'].includes(c.logoFinish);
- const lo={font:F.f,weight:F.w,ls:lfs*F.ls,maxW:dr*1.15};
+ const lo={font:F.f,weight:F.w,style:F.st,ls:lfs*F.ls,maxW:dr*1.15};
  if(txt){if(metal){textAt(x,txt,0,Lt.ly,lfs,k,{...lo,color:shade(dc,-.25),shadow:'rgba(0,0,0,.55)',blur:.25,ox:.12,oy:.2});textAt(mx,txt,0,Lt.ly,lfs,k,{...lo,color:'#fff'})}
   else textAt(x,txt,0,Lt.ly,lfs,k,{...lo,color:LOGOF[c.logoFinish][0]})}
  if(Lt.embOn){const es=dr*.075;const drawE=(cx,col,sh)=>{cx.save();cx.translate(0,Lt.ey);cx.scale(es,es);if(sh){cx.shadowColor='rgba(0,0,0,.55)';cx.shadowBlur=.25*k;cx.shadowOffsetX=.12*k;cx.shadowOffsetY=.2*k}
-   if(c.emblem==='anchor'){cx.strokeStyle=col;cx.lineWidth=.16;cx.lineCap='round';cx.beginPath();cx.arc(0,-.78,.2,0,TAU);cx.moveTo(0,-.58);cx.lineTo(0,.95);cx.moveTo(-.45,-.3);cx.lineTo(.45,-.3);cx.moveTo(-.85,.25);cx.quadraticCurveTo(-.7,.9,0,.95);cx.quadraticCurveTo(.7,.9,.85,.25);cx.stroke()}
-   else if(c.emblem==='monogram'){cx.strokeStyle=col;cx.lineWidth=.1;cx.beginPath();cx.arc(0,0,.95,0,TAU);cx.stroke();cx.restore();textAt(cx,(c.logo||'N').trim().charAt(0).toUpperCase(),0,Lt.ey+es*.05,es*1.15,cx===x?k:k,{font:'Cinzel,serif',weight:700,color:col});return}
-   else{cx.fillStyle=col;cx.fill(new Path2D(EMB[c.emblem]))}cx.restore()};
+   if(c.emblem==='anchor'){cx.strokeStyle=col;cx.lineWidth=.11;cx.lineCap='round';cx.beginPath();cx.arc(0,-.78,.2,0,TAU);cx.moveTo(0,-.58);cx.lineTo(0,.95);cx.moveTo(-.45,-.3);cx.lineTo(.45,-.3);cx.moveTo(-.85,.25);cx.quadraticCurveTo(-.7,.9,0,.95);cx.quadraticCurveTo(.7,.9,.85,.25);cx.stroke()}
+   else if(c.emblem==='monogram'){cx.strokeStyle=col;cx.lineWidth=.07;cx.beginPath();cx.arc(0,0,.95,0,TAU);cx.stroke();cx.restore();textAt(cx,(c.logo||'N').trim().charAt(0).toUpperCase(),0,Lt.ey+es*.05,es*1.05,k,{font:"'Cormorant Garamond',serif",style:'italic',weight:600,color:col});return}
+   else if(EMB[c.emblem]){cx.fillStyle=col;cx.fill(new Path2D(EMB[c.emblem]))}cx.restore()};
   if(metal){drawE(x,shade(dc,-.25),true);drawE(mx,'#fff')}else drawE(x,LOGOF[c.logoFinish][0])}
  if(c.sub)textAt(x,c.sub.toUpperCase(),0,Lt.subY,dr*.05,k,{color:rgba(mc,.88),ls:dr*.012,weight:600});
  const bt=(c.bottom||'').toUpperCase().trim().split(/\s+/).filter(Boolean),half=Math.ceil(bt.length/2),botY=dr*(c.track==='none'?.9:.865);
@@ -885,7 +900,9 @@ function buildWatch(c,scene,skin,t,opt){
   if(!AC.geo){const g=new THREE.BufferGeometry(),B=(a,n)=>new THREE.BufferAttribute(a,n);g.setAttribute('position',B(AC.mesh.pos,3));g.setAttribute('normal',B(AC.mesh.nor,3));g.setAttribute('aS',B(AC.attr.aS,4));g.setAttribute('aW',B(AC.attr.aW,2));g.setIndex(B(AC.mesh.idx,1));g.computeBoundingSphere();AC.geo=g;
    const hg=new THREE.BufferGeometry();hg.setAttribute('position',B(AC.hair.pos,3));hg.setAttribute('normal',B(AC.hair.nor,3));hg.setIndex(B(AC.hair.idx,1));hg.computeBoundingSphere();AC.hairGeo=hg;
    const C=AC.contact,cv=mkCanvas(C.W,C.H),x=cv.getContext('2d'),im=x.createImageData(C.W,C.H);for(let j=0;j<C.H;j++)for(let i=0;i<C.W;i++){const v=Math.round(255*C.a[j*C.W+i]),o=((C.H-1-j)*C.W+i)*4;im.data[o]=im.data[o+1]=im.data[o+2]=v;im.data[o+3]=255}x.putImageData(im,0,0);AC.contactCv=cv}
-  const own=(geo,mat,o={})=>{const m=new THREE.Mesh(geo,mat);m.castShadow=o.cast!==false;m.receiveShadow=!!o.recv;G.add(m);return m};
+  /* the arm is modelled as a right arm; mirror it across the 12-6 axis so the watch sits on a left wrist (crown toward the hand) */
+  const AG=new THREE.Group();AG.scale.y=-1;G.add(AG);const addA=(geo,mat,o={})=>add(geo,mat,{...o,to:AG});
+  const own=(geo,mat,o={})=>{const m=new THREE.Mesh(geo,mat);m.castShadow=o.cast!==false;m.receiveShadow=!!o.recv;AG.add(m);return m};
   /* skin: physically based base + procedural pores, micro-relief, knuckle wrinkles, mottling, freckles, veins and a subsurface wrap term */
   const skM=phys({color:new THREE.Color(skin),roughness:.5,specularIntensity:.45,sheen:.16,sheenColor:new THREE.Color(shade(skin,.4)),sheenRoughness:.6,clearcoat:.1,clearcoatRoughness:.42,envMapIntensity:night?.015:.5,side:THREE.FrontSide});
   const uKey={value:new THREE.Vector3(0,1,0)},uSSS={value:new THREE.Color(mix(skin,'#c8402a',.4))},uTone={value:new THREE.Vector4(light>.5?.5:.38,.06+.3*light,light>.55?.7:light>.35?.35:.15,1)};
@@ -934,10 +951,10 @@ float skinH(vec3 p,float fw){float fine=1.-smoothstep(.06,.2,fw),mid=1.-smoothst
     for(let i=0;i<=NS;i++)for(let j=0;j<=NA;j++){const u=i/NS,a=j/NA*2-1,t0=-.52*L+2.2*a*a,t1=.2*n.r2-.9*a*a,t=t0+u*(t1-t0),rc=t<0?n.r2+(n.r1-n.r2)*Math.min(1,-t/L):n.r2,rr=t>0?Math.sqrt(Math.max(0,rc*rc-t*t*.55)):rc,ang=a*.92,off=-.18+.36*(1-a*a);
      const p=Bp.clone().addScaledVector(ax,t).addScaledVector(up,Math.cos(ang)*(rr+off)).addScaledVector(sd,Math.sin(ang)*(rr+off));P.push(p.x,p.y,p.z);U.push(u,(a+1)/2)}
     for(let i=0;i<NS;i++)for(let j=0;j<NA;j++){const a=i*(NA+1)+j,b=a+NA+1;I.push(a,b,a+1,b,b+1,a+1)}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();add(g,nm,{cast:true,recv:true})})}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();addA(g,nm,{cast:true,recv:true})})}
   /* soft contact shadow on the cloth */
   {const C=AC.contact,t=new THREE.CanvasTexture(AC.contactCv);K(t);const m=new THREE.MeshBasicMaterial({color:'#24180f',alphaMap:t,transparent:true,depthWrite:false,opacity:night?.3:.85,polygonOffset:true,polygonOffsetFactor:-2});K(m);
-   add(new THREE.PlaneGeometry(C.X1-C.X0,C.Y1-C.Y0),m,{cast:false,p:[(C.X0+C.X1)/2,(C.Y0+C.Y1)/2,TABLE+.06]})}
+   addA(new THREE.PlaneGeometry(C.X1-C.X0,C.Y1-C.Y0),m,{cast:false,p:[(C.X0+C.X1)/2,(C.Y0+C.Y1)/2,TABLE+.06]})}
   /* shirt cuff: light-blue oxford with soft folds, a hem and a button */
   const se2=se;
   const fab=mkCanvas(512,512),fx=fab.getContext('2d'),fr=mulberry(31);fx.fillStyle='#a9bdd8';fx.fillRect(0,0,512,512);
@@ -954,10 +971,10 @@ float skinH(vec3 p,float fw){float fine=1.-smoothstep(.06,.2,fw),mid=1.-smoothst
    const fold=.9*Math.sin(x*.12+p*2.1)+.6*Math.sin(x*.05+p*3.3+1.3)+.35*Math.sin(p*7+x*.03)+.5*Math.sin(x*.21+p*1.2)*Math.max(0,-Math.sin(p));
    const o=3.6+fold*taper*.9+(hem?.45:0)+Math.max(0,-Math.sin(p))*1.2;let y=(A+o)*se2(Math.cos(p),e),z=T-B+(B+o)*se2(Math.sin(p),e);
    if(z<TABLE+.4){const k=TABLE+.4-z;z=TABLE+.4-k*.15;y*=1+k*.012}return[x,y,z]};
-  add(tube(SX0,SX1,120,128,slPt,(x,p)=>[x/25,p/TAU*4]),slM,{cast:true,recv:true});
+  addA(tube(SX0,SX1,120,128,slPt,(x,p)=>[x/25,p/TAU*4]),slM,{cast:true,recv:true});
   {const Ph=SX1,A=fA(Ph),B=fB(Ph),T=fT(Ph),e=2/fN(Ph),hp=[],hi=[];for(let j=0;j<=128;j++){const p=j/128*TAU,cp=Math.cos(p),spn=Math.sin(p),ex2=Math.max(0,-spn)*1.2;for(const o of[4.05+ex2,.35]){let z=T-B+(B+o)*se2(spn,e);z=Math.max(z,TABLE+.3);hp.push(Ph,(A+o)*se2(cp,e),z)}}
-   for(let j=0;j<128;j++){const a=j*2;hi.push(a,a+1,a+2,a+1,a+3,a+2)}const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));hg.setIndex(hi);hg.computeVertexNormals();add(hg,phys({color:'#8193ad',roughness:.95}),{cast:false,recv:true})}
-  {const p=.32,A=fA(SX1-5),B=fB(SX1-5),T=fT(SX1-5),e=2/fN(SX1-5),o=4.3;const b=add(new THREE.CylinderGeometry(3.2,3.2,1.2,28),phys({color:'#f2efe8',roughness:.3,clearcoat:.6}),{cast:true,recv:true,p:[SX1-5,(A+o)*se2(Math.cos(p),e),T-B+(B+o)*se2(Math.sin(p),e)]});b.rotation.x=p}
+   for(let j=0;j<128;j++){const a=j*2;hi.push(a,a+1,a+2,a+1,a+3,a+2)}const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(hp,3));hg.setIndex(hi);hg.computeVertexNormals();addA(hg,phys({color:'#8193ad',roughness:.95}),{cast:false,recv:true})}
+  {const p=.32,A=fA(SX1-5),B=fB(SX1-5),T=fT(SX1-5),e=2/fN(SX1-5),o=4.3;const b=addA(new THREE.CylinderGeometry(3.2,3.2,1.2,28),phys({color:'#f2efe8',roughness:.3,clearcoat:.6}),{cast:true,recv:true,p:[SX1-5,(A+o)*se2(Math.cos(p),e),T-B+(B+o)*se2(Math.sin(p),e)]});b.rotation.x=p}
  }
  return{group:G,handles,bag,dims:{ay,az,th,zTop}};
 }
@@ -998,7 +1015,7 @@ class Engine{
    this.linen=new THREE.Mesh(new THREE.PlaneGeometry(1400,1400),new THREE.MeshPhysicalMaterial({map:t,roughness:.93,sheen:.6,sheenColor:new THREE.Color('#ffffff'),sheenRoughness:.8}));this.linen.position.z=-50;this.linen.receiveShadow=true;sc.add(this.linen)}
   this.root=new THREE.Group();sc.add(this.root);
   this.ground=new THREE.Mesh(new THREE.PlaneGeometry(1200,1200).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:.22}));this.ground.receiveShadow=true;sc.add(this.ground);
-  this.wood=new THREE.Mesh(new THREE.PlaneGeometry(900,900).rotateX(-Math.PI/2),new THREE.MeshPhysicalMaterial({map:Object.assign(new THREE.CanvasTexture(paintWood()),{colorSpace:THREE.SRGBColorSpace}),roughness:.5,clearcoat:.35,clearcoatRoughness:.3}));this.wood.material.map.wrapS=this.wood.material.map.wrapT=THREE.RepeatWrapping;this.wood.material.map.repeat.set(3,3);this.wood.receiveShadow=true;sc.add(this.wood);
+  this.wood=new THREE.Mesh(new THREE.PlaneGeometry(900,900).rotateX(-Math.PI/2),(()=>{const wc=paintWood(),wt=Object.assign(new THREE.CanvasTexture(wc),{colorSpace:THREE.SRGBColorSpace}),wb=new THREE.CanvasTexture(wc);return new THREE.MeshPhysicalMaterial({map:wt,bumpMap:wb,bumpScale:.35,roughness:.78,specularIntensity:.35,clearcoat:.06,clearcoatRoughness:.65,envMapIntensity:.45})})());for(const t of[this.wood.material.map,this.wood.material.bumpMap]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3,3)}this.wood.receiveShadow=true;sc.add(this.wood);
   this.t={h:10,m:10,s:35,d:1,dow:'MON',moon:.5};this.bag=[];this.sceneName=null;
   if(thumb){r.setSize(360,420,false);this.cam.aspect=360/420;this.cam.updateProjectionMatrix();return}
   el.appendChild(r.domElement);r.domElement.style.cssText='width:100%;height:100%;display:block;touch-action:none';
@@ -1116,9 +1133,9 @@ function parse(text,cur){
  if(has(/dauphine/))set('hands','dauphine','dauphine hands');else if(has(/sword/))set('hands','sword','sword hands');else if(has(/mercedes/))set('hands','mercedes','mercedes hands');else if(has(/pencil/))set('hands','pencil','pencil hands');else if(has(/cathedral/))set('hands','cathedral','cathedral hands');else if(has(/breguet hands|moon hands/))set('hands','breguet','breguet hands');else if(has(/arrow hands/))set('hands','arrow','arrow hands');else if(has(/syringe/))set('hands','syringe','syringe hands');else if(has(/leaf/))set('hands','leaf','leaf hands');else if(has(/baton hands/))set('hands','baton','baton hands');
  if(has(/lollipop/))set('secStyle','lollipop','lollipop seconds');else if(has(/no seconds/))set('secStyle','none','no seconds hand');
  if(has(/blued|blue steel hands/)){set('handColor','#1d4fa3','blued hands')}
- if(has(/seiko|grotesk|bold (logo|lettering)/))set('logoFont','grotesk','bold grotesk lettering');else if(has(/script|cursive/))set('logoFont','script','script lettering');else if(has(/serif/))set('logoFont','serif','serif lettering');else if(has(/futuristic|tech(y)? (logo|font)/))set('logoFont','tech','tech lettering');
+ if(has(/seiko|grotesk|bold (logo|lettering)/))set('logoFont','grotesk','bold grotesk lettering');else if(has(/script|cursive/))set('logoFont','script','script lettering');else if(has(/italic/))set('logoFont','italic','italic lettering');else if(has(/serif/))set('logoFont','serif','serif lettering');else if(has(/futuristic|tech(y)? (logo|font)/))set('logoFont','tech','tech lettering');
  if(has(/rose gold (lettering|logo|text)/))set('logoFinish','rose','rose gold lettering');else if(has(/gold (lettering|logo|text)/))set('logoFinish','gold','gold lettering');else if(has(/metallic|chrome|silver (lettering|logo|text)/))set('logoFinish','silver','metallic lettering');
- if(has(/shield/))set('emblem','shield','shield emblem');else if(has(/star (logo|emblem)/))set('emblem','star','star emblem');else if(has(/anchor/))set('emblem','anchor','anchor emblem');else if(has(/wings/))set('emblem','wings','wings emblem');else if(has(/monogram/))set('emblem','monogram','monogram');
+ if(has(/shield|crest/))set('emblem','crest','crest emblem');else if(has(/crown|coronet/))set('emblem','coronet','coronet emblem');else if(has(/chevron/))set('emblem','chevron','chevron emblem');else if(has(/compass|star (logo|emblem)/))set('emblem','compass','compass emblem');else if(has(/diamond|facet/))set('emblem','facet','facet emblem');else if(has(/anchor/))set('emblem','anchor','anchor emblem');else if(has(/monogram/))set('emblem','monogram','monogram');
  if(has(/swiss made/))set('bottom','SWISS MADE','"Swiss made" print');
  if(has(/jubilee|5.?link/))set('strap','bracelet5','5-link bracelet');else if(has(/oyster|3.?link|bracelet/))set('strap','bracelet3','3-link bracelet');else if(has(/mesh|milanese/))set('strap','mesh','mesh bracelet');else if(has(/tropic|waffle strap/))set('strap','tropic','waffle rubber');else if(has(/rubber/))set('strap','rubber','rubber strap');else if(has(/nato/))set('strap','nato','NATO strap');else if(has(/croc|alligator/))set('strap','croc','croc-grain strap');else if(has(/suede/))set('strap','suede','suede strap');else if(has(/canvas/))set('strap','canvas','canvas strap');else if(has(/leather/))set('strap','leather','leather strap');
  if(has(/contrast stitch/))set('stitch','accent','contrast stitching');else if(has(/(white|cream) stitch/))set('stitch','cream','cream stitching');
@@ -1130,7 +1147,7 @@ function parse(text,cur){
  if(has(/rally/))set('strap','rally','rally strap');else if(has(/perlon|braided/))set('strap','braided','braided strap');else if(has(/beads of rice|rice bracelet/))set('strap','rice','beads of rice');
  if(has(/orange lume/))set('lume','orange','orange lume');
  if(has(/condensed/))set('logoFont','condensed','condensed lettering');
- if(has(/arrow (logo|emblem)/))set('emblem','arrow','arrow emblem');else if(has(/bolt|lightning/))set('emblem','bolt','bolt emblem');
+
  if(has(/crown at 9|left.?hand|destro/))set('crownPos','9','crown at 9');else if(has(/crown at 2/))set('crownPos','2','crown at 2');
  if(has(/\bslim\b|thin case/))set('thick',.86,'slim case');else if(has(/chunky case|thick case/))set('thick',1.2,'chunky case');
  const names=Object.keys(CW).sort((a,b)=>b.length-a.length);
@@ -1191,6 +1208,12 @@ function App(){
  const [scene,setScene]=useState('studio');
  const [skin,setSkin]=useState(()=>{const s=load('wd.skin','#e0ad88');return isHex(s)?s:'#e0ad88'});
  const [tab,setTab]=useState('Case');
+ const [mode,setMode]=useState('presets');
+ const [next,setNext]=useState('');
+ /* slide the panels below the nudge down once when it first appears (transform only, so it stays smooth while the watch rebuilds) */
+ const nudgeRef=useRef(null);if(!nudgeRef.current)nudgeRef.current=el=>{if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const h=el.offsetHeight+20;let sib=el.nextElementSibling;while(sib){sib.animate([{transform:`translateY(-${h}px)`},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});sib=sib.nextElementSibling}};
+ const panelRef=useRef(null);
+ const go=m=>{setMode(m);if(m==='build')setNext('');const el=panelRef.current;if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'})};
  const [live,setLive]=useState(true);
  const [now,setNow]=useState(()=>new Date());
  const [saved,setSaved]=useState(()=>{const s=load('wd.saved',[]);return Array.isArray(s)?s.map(x=>({n:String(x.n||'Design').slice(0,30),c:clean(x.c)})):[]});
@@ -1227,7 +1250,7 @@ function App(){
   if(n.bottom&&(n.dateAt==='6'&&n.date!=='none'))n.bottom='';
   if(Math.abs(lum(n.subColor)-lum(n.dialColor))<.12)n.subColor=light?'#14171b':'#e8e9eb';
   replace(n)};
- const describe=()=>{const{p,hit}=parse(desc,c);if(!hit.length){say('Nothing matched yet. Try words like “chronograph”, “thick bezel”, “red sunburst dial”, “gold lettering”, “jubilee”.');return}replace({...c,...p});say('Applied: '+hit.join(', '))};
+ const describe=()=>{const{p,hit}=parse(desc,c);if(!hit.length){say('Nothing matched yet. Try words like “chronograph”, “thick bezel”, “red sunburst dial”, “gold lettering”, “jubilee”.');return}replace({...c,...p});say('Applied: '+hit.join(', '));setNext('Built from your description.')};
  const copy=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(c));say('Design code copied. Paste it under “Load a design from code” to restore it.')}catch(e){setCode(JSON.stringify(c));say('Copying was blocked, so the code is shown below for you to select.')}};
  const loadCode=()=>{try{replace(clean(JSON.parse(code)));say('Design loaded.')}catch(e){say('That code didn’t read as a design.')}};
  const keep=()=>{setSaved(s=>[{n:(c.logo||'Design')+' '+(s.length+1),c},...s].slice(0,24));say('Saved to your collection on this browser.')};
@@ -1240,38 +1263,44 @@ function App(){
     ${scene==='wrist'&&html`<div className="mb-3"><div className="grid gap-1.5" style=${{gridTemplateColumns:'repeat(12,minmax(0,1fr))'}}>${SKIN.map(([h],i)=>html`<button key=${h} type="button" aria-label=${'Skin tone '+(i+1)} aria-pressed=${skin===h} onClick=${()=>setSkin(h)} style=${{background:h,aspectRatio:'1',width:'100%',maxWidth:44,justifySelf:'center',borderRadius:'50%',border:'3px solid var(--card)',boxShadow:skin===h?'0 0 0 2px var(--acc)':'0 0 0 1px #444',cursor:'pointer'}}/>`)}</div></div>`}
     <${Stage} c=${c} t=${t} scene=${scene} skin=${skin} live=${live} setLive=${setLive}/>
     <p className="text-[13px] mt-2" style=${{color:'var(--mut)'}}>Drag to turn the watch. Pinch, Ctrl-scroll or the + and − buttons zoom.</p>
-    <p className="label" style=${{marginTop:18,marginBottom:6}}>Your spec</p>
-    <p className="text-[15px] leading-snug m-0" style=${{color:'#e5e5e5'}}>${spec(c)}</p>
-    <div className="flex flex-wrap gap-2 mt-3">
-     <button type="button" className="btn" disabled=${!hist.current.length} onClick=${undo}>Undo</button>
-     <button type="button" className="btn" onClick=${randomize}>Surprise me</button>
-     <button type="button" className="btn" onClick=${keep}>Save to collection</button>
+    <div className="flex gap-2 mt-3">
+     <button type="button" className="btn flex-auto px-4 whitespace-nowrap" disabled=${!hist.current.length} onClick=${undo}>Undo</button>
+     <button type="button" className="btn flex-auto px-4 whitespace-nowrap" onClick=${randomize}>Surprise me</button>
+     <button type="button" className="btn flex-auto px-4 whitespace-nowrap" onClick=${keep}><span className="hidden sm:inline">Save to collection</span><span className="sm:hidden">Save</span></button>
     </div>
    </section>
 
-   <section className="grid gap-6">
-    <div className="card p-5">
-     <p className="label">Describe it</p><h2 className="text-[28px] leading-none mb-2">What's on your wrist?</h2>
-     <p className="text-sm mb-3" style=${{color:'var(--mut)'}}>Write the watch you're wondering about. Words it recognises change those parts; everything else stays as it is.</p>
-     <textarea className="txt" rows="3" value=${desc} onChange=${e=>setDesc(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))describe()}}></textarea>
-     <div className="flex flex-wrap gap-2 mt-2"><button type="button" className="btn pri" onClick=${describe}>Build it</button><button type="button" className="btn" onClick=${()=>setDesc('')}>Clear</button></div>
-    </div>
+   <section className="grid gap-5" ref=${panelRef} style=${{scrollMarginTop:16}}>
+    <div className="card modes" role="tablist" aria-label="How do you want to design it?">${[['presets','01','Presets','Start from a style'],['describe','02','Describe','Type the watch you want'],['build','03','Build','Change it part by part']].map(([v,n,t,sub])=>html`<button key=${v} type="button" role="tab" aria-selected=${mode===v} className=${'mode'+(mode===v?' on':'')} onClick=${()=>go(v)}><span className="n">${n}</span><b>${t}</b><small>${sub}</small></button>`)}</div>
 
-    <div>
-     <p className="label">Presets</p><h2 className="text-[clamp(32px,4vw,48px)] leading-none mb-4">Start from a style</h2>
-     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${PRESETS.map((p,i)=>html`<button key=${i} type="button" className="thumb" onClick=${()=>{replace({...p.c,logo:c.logo});say(p.n+' loaded, with your logo kept.')}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div></button>`)}</div>
-    </div>
+    ${next&&mode!=='build'&&html`<div ref=${nudgeRef.current} className="nudge" role="status"><p><b>${next}</b> <span style=${{color:'var(--mut)'}}>Now make it yours.</span></p><button type="button" className="btn pri" onClick=${()=>go('build')}>Build it part by part →</button></div>`}
 
-    ${saved.length>0&&html`<div>
-     <p className="label">Saved</p><h2 className="text-[clamp(32px,4vw,48px)] leading-none mb-4">Your collection</h2>
-     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${saved.map((p,i)=>html`<div key=${i} className="thumb" role="button" tabIndex="0" onClick=${()=>{replace(p.c);say(p.n+' loaded.')}} onKeyDown=${e=>{if(e.key==='Enter')replace(p.c)}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div><button type="button" aria-label=${'Remove '+p.n} className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full text-sm" style=${{background:'var(--card)',border:'1px solid var(--line)'}} onClick=${e=>{e.stopPropagation();setSaved(s=>s.filter((_,j)=>j!==i))}}>✕</button></div>`)}</div>
+    ${mode==='presets'&&html`<div className="card p-5">
+     <p className="label">01 · Presets</p><h2 className="text-[clamp(28px,3.4vw,40px)] leading-none mb-4">Start from a style</h2>
+     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${PRESETS.map((p,i)=>html`<button key=${i} type="button" className="thumb" onClick=${()=>{replace({...p.c,logo:c.logo});say(p.n+' loaded, with your logo kept.');setNext(p.n+' loaded.');const el=panelRef.current;if(el&&matchMedia('(min-width:1024px)').matches&&el.getBoundingClientRect().top<0)el.scrollIntoView({behavior:'smooth',block:'start'})}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div></button>`)}</div>
     </div>`}
 
-    <div className="card p-5">
-     <p className="label">Build</p>
+    ${mode==='describe'&&html`<div className="card p-5">
+     <p className="label">02 · Describe it</p><h2 className="text-[clamp(28px,3.4vw,40px)] leading-none mb-2">What's on your wrist?</h2>
+     <p className="text-sm mb-3" style=${{color:'var(--mut)'}}>Write the watch you're wondering about. Words it recognises change those parts; everything else stays as it is.</p>
+     <textarea className="txt" rows="4" value=${desc} onChange=${e=>setDesc(e.target.value)} onKeyDown=${e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))describe()}}></textarea>
+     <div className="flex flex-wrap gap-2 mt-2"><button type="button" className="btn pri" onClick=${describe}>Build it</button><button type="button" className="btn" onClick=${()=>setDesc('')}>Clear</button></div>
+    </div>`}
+    ${mode==='describe'&&html`<div className="card p-5">
+     <p className="label">Your spec</p>
+     <p className="text-[15px] leading-snug m-0" style=${{color:'#e5e5e5'}}>${spec(c)}</p>
+    </div>`}
+
+    ${mode==='build'&&html`<div className="card p-5">
+     <p className="label">03 · Build</p><h2 className="text-[clamp(28px,3.4vw,40px)] leading-none mb-4">Part by part</h2>
      <div className="flex flex-wrap gap-x-5 border-b mb-6" style=${{borderColor:'var(--line)'}} role="tablist">${['Case','Bezel','Dial','Markers','Hands','Logo','Strap'].map(x=>html`<button key=${x} type="button" role="tab" aria-selected=${tab===x} className=${'tab'+(tab===x?' on':'')} onClick=${()=>setTab(x)}>${x}</button>`)}</div>
      <${Panel} tab=${tab} c=${c} set=${set}/>
-    </div>
+    </div>`}
+
+    ${saved.length>0&&mode==='presets'&&html`<div>
+     <p className="label">Saved</p><h2 className="text-[clamp(28px,3.4vw,40px)] leading-none mb-4">Your collection</h2>
+     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${saved.map((p,i)=>html`<div key=${i} className="thumb" role="button" tabIndex="0" onClick=${()=>{replace(p.c);say(p.n+' loaded.');setNext(p.n+' loaded.')}} onKeyDown=${e=>{if(e.key==='Enter')replace(p.c)}}><${Thumb} c=${p.c}/><div className="mt-1.5 leading-tight">${p.n}</div><button type="button" aria-label=${'Remove '+p.n} className="absolute top-1.5 right-1.5 w-8 h-8 rounded-full text-sm" style=${{background:'var(--card)',border:'1px solid var(--line)'}} onClick=${e=>{e.stopPropagation();setSaved(s=>s.filter((_,j)=>j!==i))}}>✕</button></div>`)}</div>
+    </div>`}
 
    </section>
   </div>
