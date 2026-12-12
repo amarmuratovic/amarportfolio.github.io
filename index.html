@@ -156,14 +156,37 @@
         </div>
     </section>
 
-    <section class="px-4 md:px-8 max-w-7xl mx-auto pt-4">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-neutral-800 border border-neutral-700 rounded-2xl px-5 py-4 md:px-8">
-            <span class="text-xs font-mono uppercase tracking-wider text-neutral-500">Try it live</span>
+    <section class="px-4 md:px-8 max-w-7xl mx-auto -mt-12">
+        <style>
+            .live-card { position: relative; overflow: hidden; border: 1px solid #a3e635; border-radius: 1rem; background: linear-gradient(110deg, #1f2a10 0%, #262626 55%); }
+            .live-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(163,230,53,.18) 50%, transparent 70%); transform: translateX(-100%); pointer-events: none; }
+            .live-card.seen { animation: live-in .7s cubic-bezier(.2,1.2,.4,1) both; }
+            .live-card.seen::after { animation: live-sweep 1.1s .35s ease-out both; }
+            .live-dot { position: relative; width: .6rem; height: .6rem; border-radius: 999px; background: #a3e635; flex: none; }
+            .live-dot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #a3e635; animation: live-ping 1.6s ease-out infinite; }
+            .live-btn { transition: transform .25s, background-color .25s, color .25s; }
+            .live-btn:hover, .live-btn:focus-visible { transform: translateY(-2px) scale(1.03); }
+            @keyframes live-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+            @keyframes live-sweep { to { transform: translateX(100%); } }
+            @keyframes live-ping { to { transform: scale(2.6); opacity: 0; } }
+            @media (prefers-reduced-motion: reduce) { .live-card.seen, .live-card.seen::after, .live-dot::before { animation: none; } }
+        </style>
+        <div class="live-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-5 py-5 md:px-8" id="live-card">
+            <div>
+                <span class="flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider text-lime-400"><i class="live-dot"></i>Try it live</span>
+            </div>
             <div class="flex flex-wrap gap-3">
-                <a href="wrapped.html" class="inline-block text-xs md:text-sm font-mono uppercase bg-lime-400 text-black border border-lime-400 px-5 py-2.5 rounded-full hover:bg-white hover:border-white transition-colors">▶ Play My Wrapped</a>
-                <a href="watch-designer.html" class="inline-block text-xs md:text-sm font-mono uppercase border border-lime-400 text-lime-400 px-5 py-2.5 rounded-full hover:bg-lime-400 hover:text-black transition-colors">Open Watch Designer →</a>
+                <a href="watch-designer.html" class="live-btn inline-block text-xs md:text-sm font-mono uppercase bg-lime-400 text-black border border-lime-400 px-6 py-3 rounded-full hover:bg-white hover:border-white">Open Watch Designer →</a>
+                <a href="wrapped.html" class="live-btn inline-block text-xs md:text-sm font-mono uppercase bg-lime-400 text-black border border-lime-400 px-6 py-3 rounded-full hover:bg-white hover:border-white">▶ Play My Wrapped</a>
             </div>
         </div>
+        <script>
+            (function () {
+                var el = document.getElementById('live-card');
+                if (!('IntersectionObserver' in window)) { el.classList.add('seen'); return; }
+                new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { el.classList.add('seen'); o.disconnect(); } }, { threshold: .6 }).observe(el);
+            })();
+        </script>
     </section>
 
     <section class="py-20 px-4 md:px-8 max-w-7xl mx-auto">
@@ -184,7 +207,7 @@
                         </div>
                     </div>
                     <div class="w-full md:w-7/12 order-1 md:order-2 rounded-xl overflow-hidden flex items-center justify-center">
-                        <img src="images/ace/ace_mockup_hero.png" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105" alt="Hartford ACE Project">
+                        <img src="images/ace/ace-thumb.jpg" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105" alt="Hartford ACE Project">
                     </div>
                 </div>
             </a>
@@ -199,7 +222,7 @@
                         </div>
                     </div>
                     <div class="w-full md:w-7/12 order-1 md:order-2 rounded-xl overflow-hidden flex items-center justify-center">
-                        <img src="images/wrapped/wrapped-thumb.png" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105" alt="Amar's 2026 Wrapped Project">
+                        <img src="images/wrapped/wrapped-thumb-clean.jpg" class="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105" alt="Amar's 2026 Wrapped Project">
                     </div>
                 </div>
             </a>
